@@ -1,8 +1,9 @@
 if {$argc == 0} {
     puts "Usage: $argv0 <device> <controller>"
-    puts "          device: nano20k, primer25k, mega60k, mega138k, console60k, console138k"
+    puts "          device: nano20k, primer25k, mega60k, mega138k, console60k, console138k, retrocade"
     puts "      controller: snes, ds2"
     puts "Note: nano20k supports both controllers simultaneously, so build with just: gw_sh build.tcl nano20k"
+    puts "Note: retrocade is derived from console60k for GW2A-18C (Papilio Retrocade)."
     exit 1
 }
 
@@ -105,6 +106,20 @@ if {$dev eq "nano20k"} {
     add_file -type verilog "src/pll/pll_12.v"
     add_file -type verilog "src/usb_hid_host.v"
     add_file -type sdc "src/nestang.sdc"
+    set_option -output_base_name nestang_${dev}_${controller}
+} elseif {$dev eq "retrocade"} {
+    # Papilio Retrocade — GW2A-LV18PG256C8/I7 (GW2A-18C), 27 MHz crystal.
+    # Derived from the console60k recipe at TangCore-pinned nestang commit
+    # c2450818, with GW5A PLL primitives replaced by rPLL (GW2A family) and a
+    # Retrocade-specific pin map.
+    set_device GW2A-LV18PG256C8/I7 -device_version C
+    add_file src/boards/retrocade.v
+    add_file -type cst "src/boards/retrocade.cst"
+    add_file -type verilog "src/pllr_retrocade/gowin_pll_hdmi.v"
+    add_file -type verilog "src/pllr_retrocade/gowin_pll_nes.v"
+    add_file -type verilog "src/pllr_retrocade/pll_12.v"
+    add_file -type verilog "src/usb_hid_host.v"
+    add_file -type sdc "src/boards/nano20k.sdc"   ;# 27 MHz crystal timing
     set_option -output_base_name nestang_${dev}_${controller}
 } else {
     error "Unknown device $dev"

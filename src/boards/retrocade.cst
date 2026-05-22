@@ -1,0 +1,123 @@
+// retrocade.cst — Papilio Retrocade pin map for nestang
+//
+// Derived from src/boards/console.cst (TangCore-pinned nestang commit c2450818)
+// with pin locations taken from the papilio_retrocade_hardware repository
+// (cst/Papilio_RetroCade_*.cst).
+//
+// Target: GW2A-LV18PG256C8/I7 (GW2A-18C), 27 MHz crystal on H11.
+//
+// Signals follow nestang_top.sv port names (sys_clk, O_sdram_*, IO_sdram_dq,
+// led, UART_RXD/TXD, tmds_*, usb1_*). DS2 controller pins are not declared
+// here because CONTROLLER_DS2 is not defined in retrocade.v.
+
+// ---------------------------------------------------------------------------
+// System clock — 27 MHz crystal on Tang Primer 20K module
+// ---------------------------------------------------------------------------
+IO_LOC  "sys_clk" H11;
+IO_PORT "sys_clk" PULL_MODE=UP IO_TYPE=LVCMOS33;
+
+// ---------------------------------------------------------------------------
+// Reset / option inputs (no dedicated user buttons on Retrocade; route to
+// unused ESP32 GPIO pins with internal pull-ups so they read inactive)
+// ---------------------------------------------------------------------------
+IO_LOC  "s1"     C11;   // ESP32_GPIO9 (unused, pulled up)
+IO_PORT "s1"     PULL_MODE=UP IO_TYPE=LVCMOS33;
+IO_LOC  "reset2" A12;   // ESP32_GPIO10 (unused, pulled up)
+IO_PORT "reset2" PULL_MODE=UP IO_TYPE=LVCMOS33;
+
+// ---------------------------------------------------------------------------
+// UART to ESP32-S3 / BL616 (iosys_bl616 channel)
+//   ESP32 TX (E14) -> FPGA UART_RXD
+//   ESP32 RX (C9)  <- FPGA UART_TXD
+// ---------------------------------------------------------------------------
+IO_LOC  "UART_RXD" E14;
+IO_PORT "UART_RXD" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "UART_TXD" C9;
+IO_PORT "UART_TXD" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// ---------------------------------------------------------------------------
+// HDMI TX (TMDS) — differential pairs on Retrocade HDMI connector.
+// For LVCMOS33D the negative pin location is implicit (silicon-paired);
+// only the positive pin is assigned. Gowin will report ERROR (CT1000)
+// "defined again" if tmds_*_n is also placed explicitly.
+// ---------------------------------------------------------------------------
+IO_LOC  "tmds_clk_p" P6;
+IO_PORT "tmds_clk_p" PULL_MODE=NONE IO_TYPE=LVCMOS33D;
+
+IO_LOC  "tmds_d_p[0]" M6;
+IO_PORT "tmds_d_p[0]" PULL_MODE=NONE IO_TYPE=LVCMOS33D;
+
+IO_LOC  "tmds_d_p[1]" T11;
+IO_PORT "tmds_d_p[1]" PULL_MODE=NONE IO_TYPE=LVCMOS33D;
+
+IO_LOC  "tmds_d_p[2]" R11;
+IO_PORT "tmds_d_p[2]" PULL_MODE=NONE IO_TYPE=LVCMOS33D;
+
+// ---------------------------------------------------------------------------
+// USB1 — Retrocade has a single USB-C host port
+// ---------------------------------------------------------------------------
+IO_LOC  "usb1_dp" G11;   // USB_DATA_P
+IO_PORT "usb1_dp" IO_TYPE=LVCMOS33;
+IO_LOC  "usb1_dn" H12;   // USB_DATA_N
+IO_PORT "usb1_dn" IO_TYPE=LVCMOS33;
+
+// ---------------------------------------------------------------------------
+// LEDs — Retrocade has no discrete LED bank; the only on-board indicator
+// is a single WS2812B RGB LED on the RGB_DAT pin (P9). nestang_top.sv
+// drives an 8-bit `led` bus, but only led[0] is mapped here to RGB_DAT.
+// led[1..7] are left unconstrained and undriven (synthesis ties them to
+// Z); Gowin will auto-place them on any free I/O — they go nowhere
+// useful on the hardware. The future plan is to drive RGB_DAT with a
+// proper WS2812 controller rather than the raw `led[0]` level.
+// ---------------------------------------------------------------------------
+IO_LOC  "led[0]" P9;     // RGB_DAT (WS2812B data line)
+IO_PORT "led[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// ---------------------------------------------------------------------------
+// SDRAM (IS42S16160J-7, 16-bit × 32MB, on-board)
+// Signal names remap from Papilio_RetroCade_SDRAM.cst (SDRAM_A*/SDRAM_DQ*/...)
+// to nestang_top.sv ports (O_sdram_*/IO_sdram_dq).
+// ---------------------------------------------------------------------------
+IO_LOC "IO_sdram_dq[0]"  K13;   IO_PORT "IO_sdram_dq[0]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[1]"  K12;   IO_PORT "IO_sdram_dq[1]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[2]"  K11;   IO_PORT "IO_sdram_dq[2]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[3]"  L13;   IO_PORT "IO_sdram_dq[3]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[4]"  H15;   IO_PORT "IO_sdram_dq[4]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[5]"  G16;   IO_PORT "IO_sdram_dq[5]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[6]"  H14;   IO_PORT "IO_sdram_dq[6]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[7]"  H16;   IO_PORT "IO_sdram_dq[7]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[8]"  C12;   IO_PORT "IO_sdram_dq[8]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[9]"  B12;   IO_PORT "IO_sdram_dq[9]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[10]" E16;   IO_PORT "IO_sdram_dq[10]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[11]" F15;   IO_PORT "IO_sdram_dq[11]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[12]" D16;   IO_PORT "IO_sdram_dq[12]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[13]" E10;   IO_PORT "IO_sdram_dq[13]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[14]" D10;   IO_PORT "IO_sdram_dq[14]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "IO_sdram_dq[15]" D11;   IO_PORT "IO_sdram_dq[15]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+IO_LOC "O_sdram_addr[0]"  N15;  IO_PORT "O_sdram_addr[0]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[1]"  R16;  IO_PORT "O_sdram_addr[1]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[2]"  P15;  IO_PORT "O_sdram_addr[2]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[3]"  P16;  IO_PORT "O_sdram_addr[3]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[4]"  H13;  IO_PORT "O_sdram_addr[4]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[5]"  G14;  IO_PORT "O_sdram_addr[5]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[6]"  G15;  IO_PORT "O_sdram_addr[6]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[7]"  F14;  IO_PORT "O_sdram_addr[7]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[8]"  F16;  IO_PORT "O_sdram_addr[8]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[9]"  E15;  IO_PORT "O_sdram_addr[9]"  IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[10]" N16;  IO_PORT "O_sdram_addr[10]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[11]" D14;  IO_PORT "O_sdram_addr[11]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_addr[12]" A15;  IO_PORT "O_sdram_addr[12]" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+IO_LOC "O_sdram_ba[0]"    L16;  IO_PORT "O_sdram_ba[0]"    IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_ba[1]"    N14;  IO_PORT "O_sdram_ba[1]"    IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+IO_LOC "O_sdram_dqm[0]"   J15;  IO_PORT "O_sdram_dqm[0]"   IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_dqm[1]"   B13;  IO_PORT "O_sdram_dqm[1]"   IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+IO_LOC "O_sdram_clk"      A14;  IO_PORT "O_sdram_clk"      IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_cke"      B14;  IO_PORT "O_sdram_cke"      IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_cs_n"     T9;   IO_PORT "O_sdram_cs_n"     IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_ras_n"    K15;  IO_PORT "O_sdram_ras_n"    IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_cas_n"    K14;  IO_PORT "O_sdram_cas_n"    IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "O_sdram_wen_n"    K16;  IO_PORT "O_sdram_wen_n"    IO_TYPE=LVCMOS33 PULL_MODE=NONE;
