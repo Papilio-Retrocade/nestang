@@ -1,0 +1,3 @@
+https://github.com/nand2mario/ddr3-tang-primer-20k
+Upstream commit: a6d866d2369eb27e99cedee6c0cb8a09f311fa57
+Vendored: 2026-05-22

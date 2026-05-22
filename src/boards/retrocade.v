@@ -17,6 +17,7 @@
 
 `define PLL_R               // rPLL primitive family (GW2A/GW2AR)
 `define MCU_BL616           // ESP32/BL616 UART IO bridge (matches console60k iosys)
+`define SD_PASSTHROUGH      // ESP32 SPI <-> FPGA <-> Tang Primer 20K SD slot (pure wires)
 
 `define USB1                // Retrocade has 1 USB-C port (D+ G11, D- H12)
 // `define USB2             // Retrocade has no second USB port

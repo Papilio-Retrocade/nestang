@@ -70,6 +70,24 @@ module nestang_top (
     inout usb2_dn,
 `endif
 
+`ifdef SD_PASSTHROUGH
+    // SD card passthrough: ESP32-S3 SPI <-> FPGA wires <-> Tang Primer 20K
+    // onboard TF slot. No SD controller in gateware; FPGA is just a level-
+    // matched wire bundle. Mirrors the papilioarcade_bl616 build.
+    // Physical SD pins (Primer 20K module, SPI mode):
+    output sd_clk,
+    output sd_cmd,        // MOSI: ESP32 GPIO11 -> SD CMD
+    input  sd_miso,       // MISO: SD D0 -> ESP32 GPIO3
+    output sd_cs,         // CS:   ESP32 GPIO10 -> SD D3
+    output sd_dat1,       // unused in SPI mode (tied high)
+    output sd_dat2,       // unused in SPI mode (tied high)
+    // ESP32-S3 SPI companion bus:
+    input  pmod_companion_clk,    // ESP32 GPIO12 (SCK)
+    input  pmod_companion_din,    // ESP32 GPIO11 (MOSI)
+    output pmod_companion_dout,   // ESP32 GPIO3  (MISO)
+    input  pmod_companion_ss,     // ESP32 GPIO10 (CS)
+`endif
+
     // HDMI TX
     output       tmds_clk_n,
     output       tmds_clk_p,
@@ -466,5 +484,16 @@ assign joypad2_data[0] = joypad_bits2[0];
 reg [23:0] led_cnt;
 always @(posedge clk) led_cnt <= led_cnt + 1;
 //assign led = {led_cnt[23], led_cnt[22]};
+
+`ifdef SD_PASSTHROUGH
+// SD card pass-through: ESP32 SPI <-> Tang Primer 20K onboard TF slot.
+// FPGA is pure wire routing -- ESP32 speaks native SPI-to-SD protocol.
+assign sd_clk             = pmod_companion_clk;
+assign sd_cmd             = pmod_companion_din;
+assign pmod_companion_dout = sd_miso;
+assign sd_cs              = pmod_companion_ss;
+assign sd_dat1            = 1'b1;
+assign sd_dat2            = 1'b1;
+`endif
 
 endmodule
