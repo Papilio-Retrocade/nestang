@@ -1,0 +1,175 @@
+// retrocade_ddr3.cst — Papilio Retrocade pin map for nestang DDR3 variant
+//
+// Derived from src/boards/retrocade.cst. Carrier SDRAM (W9825G6KH on
+// Papilio Retrocade) is REMOVED here; instead we use the DDR3 chip that
+// is mounted directly on the Tang Primer 20K SoM and wired to the GW2A-18C
+// via the SoM PCB (independent of the SODIMM connector — those pins never
+// reach the carrier).
+//
+// DDR3 pin map is byte-identical with:
+//   - nestang v0.4 src/nestang.cst
+//   - nestang v0.4 src/nestang_dock.cst
+//   - ddr3-tang-primer-20k (nand2mario) src/ddr3/tang20k.cst
+//
+// Target: GW2A-LV18PG256C8/I7 (GW2A-18C), 27 MHz crystal on H11.
+
+// ---------------------------------------------------------------------------
+// System clock — 27 MHz crystal on Tang Primer 20K module
+// ---------------------------------------------------------------------------
+IO_LOC  "sys_clk" H11;
+IO_PORT "sys_clk" PULL_MODE=UP IO_TYPE=LVCMOS33;
+
+// ---------------------------------------------------------------------------
+// Reset / option inputs — PMOD pins, internal pull-up keeps them inactive.
+// ---------------------------------------------------------------------------
+IO_LOC  "s1"     N9;    // PMOD_IOA0
+IO_PORT "s1"     PULL_MODE=UP IO_TYPE=LVCMOS33;
+IO_LOC  "reset2" R9;    // PMOD_IOA1
+IO_PORT "reset2" PULL_MODE=UP IO_TYPE=LVCMOS33;
+
+// ---------------------------------------------------------------------------
+// UART to ESP32-S3 / BL616
+// ---------------------------------------------------------------------------
+IO_LOC  "UART_RXD" E14;
+IO_PORT "UART_RXD" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "UART_TXD" C9;
+IO_PORT "UART_TXD" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// ---------------------------------------------------------------------------
+// HDMI TX (TMDS)
+// ---------------------------------------------------------------------------
+IO_LOC  "tmds_clk_p"  P6,T6;
+IO_PORT "tmds_clk_p"  PULL_MODE=NONE IO_TYPE=LVCMOS33D DRIVE=8;
+IO_LOC  "tmds_d_p[0]" P8,T8;
+IO_PORT "tmds_d_p[0]" PULL_MODE=NONE IO_TYPE=LVCMOS33D DRIVE=8;
+IO_LOC  "tmds_d_p[1]" T11,P11;
+IO_PORT "tmds_d_p[1]" PULL_MODE=NONE IO_TYPE=LVCMOS33D DRIVE=8;
+IO_LOC  "tmds_d_p[2]" T12,R11;
+IO_PORT "tmds_d_p[2]" PULL_MODE=NONE IO_TYPE=LVCMOS33D DRIVE=8;
+
+// ---------------------------------------------------------------------------
+// USB1 host port
+// ---------------------------------------------------------------------------
+IO_LOC  "usb1_dp" G11;
+IO_PORT "usb1_dp" IO_TYPE=LVCMOS33;
+IO_LOC  "usb1_dn" H12;
+IO_PORT "usb1_dn" IO_TYPE=LVCMOS33;
+
+// ---------------------------------------------------------------------------
+// LEDs — WS2812B on P9 (only led[0])
+// ---------------------------------------------------------------------------
+IO_LOC  "led[0]" P9;
+IO_PORT "led[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// ---------------------------------------------------------------------------
+// SD card passthrough — ESP32 ↔ FPGA ↔ Tang Primer 20K onboard TF slot
+// ---------------------------------------------------------------------------
+IO_LOC  "sd_clk"  N10;  IO_PORT "sd_clk"  IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "sd_cmd"  R14;  IO_PORT "sd_cmd"  IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "sd_miso" M8;   IO_PORT "sd_miso" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_cs"   N11;  IO_PORT "sd_cs"   IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "sd_dat1" M7;   IO_PORT "sd_dat1" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+IO_LOC  "sd_dat2" M10;  IO_PORT "sd_dat2" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=4;
+
+IO_LOC  "pmod_companion_clk"  A11;  IO_PORT "pmod_companion_clk"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pmod_companion_din"  B11;  IO_PORT "pmod_companion_din"  IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "pmod_companion_dout" J11;  IO_PORT "pmod_companion_dout" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC  "pmod_companion_ss"   A12;  IO_PORT "pmod_companion_ss"   IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// ---------------------------------------------------------------------------
+// DDR3 — SoM-mounted chip, SSTL15, BANK_VCCIO=1.5
+// Pin map identical to nand2mario/ddr3-tang-primer-20k tang20k.cst.
+// ---------------------------------------------------------------------------
+IO_LOC "DDR3_BA[2]" H5;
+IO_PORT "DDR3_BA[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_BA[1]" D3;
+IO_PORT "DDR3_BA[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_BA[0]" H4;
+IO_PORT "DDR3_BA[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[13]" C8;
+IO_PORT "DDR3_A[13]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[12]" A3;
+IO_PORT "DDR3_A[12]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[11]" B7;
+IO_PORT "DDR3_A[11]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[10]" K3;
+IO_PORT "DDR3_A[10]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[9]" F9;
+IO_PORT "DDR3_A[9]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[8]" A5;
+IO_PORT "DDR3_A[8]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[7]" D8;
+IO_PORT "DDR3_A[7]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[6]" B1;
+IO_PORT "DDR3_A[6]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[5]" E6;
+IO_PORT "DDR3_A[5]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[4]" C4;
+IO_PORT "DDR3_A[4]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[3]" F8;
+IO_PORT "DDR3_A[3]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[2]" D6;
+IO_PORT "DDR3_A[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[1]" A4;
+IO_PORT "DDR3_A[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_A[0]" F7;
+IO_PORT "DDR3_A[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_ODT" R3;
+IO_PORT "DDR3_ODT" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_CKE" J2;
+IO_PORT "DDR3_CKE" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_nWE" L2;
+IO_PORT "DDR3_nWE" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_nCAS" R6;
+IO_PORT "DDR3_nCAS" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_nRAS" R4;
+IO_PORT "DDR3_nRAS" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_nRESET" B9;
+IO_PORT "DDR3_nRESET" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_CK" J1,J3;
+IO_PORT "DDR3_CK" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[15]" M2;
+IO_PORT "DDR3_DQ[15]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[14]" R1;
+IO_PORT "DDR3_DQ[14]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[13]" H3;
+IO_PORT "DDR3_DQ[13]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[12]" P4;
+IO_PORT "DDR3_DQ[12]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[11]" L1;
+IO_PORT "DDR3_DQ[11]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[10]" N2;
+IO_PORT "DDR3_DQ[10]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[9]" K4;
+IO_PORT "DDR3_DQ[9]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[8]" M3;
+IO_PORT "DDR3_DQ[8]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[7]" B3;
+IO_PORT "DDR3_DQ[7]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[6]" E1;
+IO_PORT "DDR3_DQ[6]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[5]" C1;
+IO_PORT "DDR3_DQ[5]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[4]" E2;
+IO_PORT "DDR3_DQ[4]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[3]" F3;
+IO_PORT "DDR3_DQ[3]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[2]" F4;
+IO_PORT "DDR3_DQ[2]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[1]" F5;
+IO_PORT "DDR3_DQ[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQ[0]" G5;
+IO_PORT "DDR3_DQ[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 VREF=INTERNAL BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQS[1]" J5,K6;
+IO_PORT "DDR3_DQS[1]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DQS[0]" G2,G3;
+IO_PORT "DDR3_DQS[0]" IO_TYPE=SSTL15D PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DM[1]" K5;
+IO_PORT "DDR3_DM[1]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+IO_LOC "DDR3_DM[0]" G1;
+IO_PORT "DDR3_DM[0]" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+
+// Fix location of the DDR3 PLL — read/write leveling timing depends on it.
+// Hierarchical name will need to match the instance path in nestang_top.sv
+// (the rPLL inside the DDR3 PLL wrapper).
+INS_LOC "pll_ddr3/rpll_inst" PLL_L[0];

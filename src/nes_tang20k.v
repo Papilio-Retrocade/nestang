@@ -13,22 +13,26 @@ localparam BAUDRATE=921600;         // UART baudrate: BAUDRATE <= FREQ/10
 // define this to execute one NES cycle per 0.01 second and print the operation done
 //`define STEP_TRACING
 
+// EMBED_GAME bakes a ROM into the bitstream via $readmemh. Disabled for the
+// Retrocade port so the original UART loader path is active (use nes.py over
+// an external 3.3 V USB-UART module wired to the PMOD bottom row).
+//`define EMBED_GAME
+
 `ifdef VERILATOR
 `define EMBED_GAME
 `endif
 
 module NES_Tang20k(
     input sys_clk,
-    input sys_resetn,
+    input sys_resetn_btn,    // raw button input (PMOD_IOA1 / R9, pulled up)
     input d7,
 
     // UART
     input UART_RXD,
     output UART_TXD,
 
-    // 16 LEDs
-    output [7:0] led,   // bottom right 
-    output [7:0] led2,  // top right 
+    // Status LED (Retrocade single RGB LED; dock-build originally had led[7:0]+led2[7:0])
+    output       led,
 
     // onboard DDR3
     inout  [15:0] DDR3_DQ,   // 16 bit bidirectional data bus
@@ -45,12 +49,38 @@ module NES_Tang20k(
     output DDR3_ODT,
     output [1:0] DDR3_DM,
 
-    // HDMI TX
+    // HDMI TX — ELVDS_OBUF in nes2hdmi.sv requires both O (_p) and OB (_n)
+    // to be true top-level ports. The CST assigns each to a single pin with
+    // IO_TYPE=LVCMOS33D so Gowin validates them as a differential pair.
     output       tmds_clk_n,
     output       tmds_clk_p,
     output [2:0] tmds_d_n,
     output [2:0] tmds_d_p
 );
+
+  // ============================================================
+  // Power-on reset generator (POR)
+  // ------------------------------------------------------------
+  // Holds the entire design in reset for ~155 ms after power-on
+  // (2^22 cycles of sys_clk @ 27 MHz). This gives the rPLLs and
+  // DDR3 controller a clean, settled reset window so calibration
+  // doesn't race the supply ramp. Pressing the button (active-low
+  // sys_resetn_btn on PMOD_IOA1) re-arms the POR for another
+  // 155 ms before release.
+  // ============================================================
+  reg [22:0] por_counter = 23'd0;
+  reg        por_done    = 1'b0;
+  always @(posedge sys_clk) begin
+    if (!sys_resetn_btn) begin
+      por_counter <= 23'd0;
+      por_done    <= 1'b0;
+    end else if (!por_done) begin
+      por_counter <= por_counter + 23'd1;
+      if (por_counter[22]) por_done <= 1'b1;
+    end
+  end
+  // Internal active-high-released reset: high when button released AND POR finished.
+  wire sys_resetn = sys_resetn_btn & por_done;
 
 `ifndef VERILATOR
   // NES domain clocks
@@ -496,11 +526,19 @@ end
 `endif
 
 
-//  assign led = ~{loader_done, ram_busy, uart_error, 5'b0};
- assign led = ~{loader_done, ram_busy, uart_error, ram_testing, fail_high, fail_low, 2'b0};
-//  assign led2 = ~sample[15:8];
-//  assign led2 = ~{6'b0, ram_fail, ram_busy};
-  assign led2 = ~loader_addr[15:8];
+  // Retrocade: single status LED (active-low — driven low to light)
+  //   solid on   = HDMI PLL not locked
+  //   fast blink = PLL locked but ROM loader / DDR3 init still working
+  //   slow blink = ROM loaded but DDR3 memory test still running
+  //   solid off  = everything ready, game running on HDMI
+  reg [23:0] led_cnt;
+  always @(posedge sys_clk) led_cnt <= led_cnt + 1'b1;
+  wire led_blink_fast = led_cnt[20];     // ~13 Hz at 27 MHz
+  wire led_blink_slow = led_cnt[22];     // ~3 Hz at 27 MHz
+  wire led_on = (~pll_lock)
+              | (pll_lock & ~loader_done & led_blink_fast)
+              | (pll_lock &  loader_done &  ram_testing & led_blink_slow);
+  assign led = ~led_on;
 
 endmodule
 
