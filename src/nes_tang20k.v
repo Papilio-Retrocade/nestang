@@ -213,9 +213,15 @@ module NES_Tang20k(
   end
   wire spi_loader_clk  = spi_byte_ready && !ram_busy;
 
-  wire [7:0] loader_input = spi_rom_loading ? spi_byte_held  : uart_data;
-  wire       loader_clk   = spi_rom_loading ? spi_loader_clk
-                                            : (uart_addr == 8'h37) && uart_write;
+  // spi_active: hold SPI path until the pending byte is drained.
+  // Without this, the LAST ROM byte is lost: rom_loading deasserts on the same
+  // cycle as the last rom_do_valid, so spi_rom_loading=0 when spi_byte_ready sets,
+  // causing loader_clk to switch to UART before GameLoader sees the final byte.
+  // bytes_left never hits 0, loader_done never fires, NES stays in reset.
+  wire       spi_active   = spi_rom_loading || spi_byte_ready;
+  wire [7:0] loader_input = spi_active ? spi_byte_held  : uart_data;
+  wire       loader_clk   = spi_active ? spi_loader_clk
+                                       : (uart_addr == 8'h37) && uart_write;
   wire       loader_reset = loader_conf[0] | spi_loading_started;
 `endif
 
