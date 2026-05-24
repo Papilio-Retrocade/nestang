@@ -33,6 +33,15 @@ add_file -type verilog src/hdmi2/source_product_description_info_frame.sv
 add_file -type verilog src/hdmi2/tmds_channel.sv
 add_file -type verilog src/hw_sound.v
 add_file -type verilog src/hw_uart.v
+# --- FPGA-Companion SPI iosys subsystem (Phase 1: synth-only; outputs unused) -
+add_file -type verilog src/iosys/iosys_retrocade.v
+add_file -type verilog src/misc/mcu_spi.v
+add_file -type verilog src/misc/hid.v
+add_file -type verilog src/misc/sysctrl.v
+add_file -type verilog src/misc/sd_card.v
+add_file -type verilog src/misc/sdcmd_ctrl.v
+add_file -type verilog src/misc/sd_rw.v
+add_file -type verilog src/gowin_dpb/sector_dpram.v
 add_file -type verilog src/memory_controller.v
 add_file -type verilog src/mmu.v
 add_file -type verilog src/nes.v

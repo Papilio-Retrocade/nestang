@@ -39,7 +39,11 @@ module NES_Tang20k(
     inout  [1:0] DDR3_DQS,   // DQ strobe for high and low bytes
     output [13:0] DDR3_A,    // 14 bit multiplexed address bus
     output [2:0] DDR3_BA,    // 3 banks
-    output DDR3_nCS,  // a single chip select
+    output DDR3_nCS,  // a single chip select — restored to match working v0.4
+                      // baseline. ddr3_controller.v hardwires this to 1'b0 but
+                      // without the top-level port, synth optimizes the OBUF
+                      // away and DDR3 calibration (write-level / read-cal)
+                      // fails on the SoM-internal DDR3 chip.
     output DDR3_nWE,  // write enable
     output DDR3_nRAS, // row address select
     output DDR3_nCAS, // columns address select
@@ -55,7 +59,16 @@ module NES_Tang20k(
     output       tmds_clk_n,
     output       tmds_clk_p,
     output [2:0] tmds_d_n,
-    output [2:0] tmds_d_p
+    output [2:0] tmds_d_p,
+
+    // === FPGA-Companion SPI iosys (Phase 1 — synth-only, outputs unused) ===
+    // SPI bus to ESP32 FPGA Companion MCU (m0s[5:0] on MSPI pins; CST uses
+    // -use_mspi_as_gpio). Pin map: 0=MISO,1=MOSI,2=SS,3=CLK,4=IRQn,5=flash_cs.
+    inout  [5:0] m0s,
+    // Physical SD card slot on the Retrocade carrier
+    output       sd_clk,
+    inout        sd_cmd,
+    inout  [3:0] sd_dat
 );
 
   // ============================================================
@@ -174,10 +187,36 @@ module NES_Tang20k(
         .clk(clk), .reset(~sys_resetn), .start(1'b1), 
         .odata(loader_input), .odata_clk(loader_clk));
 `else
-  // Dynamic game loading from UART
-  wire [7:0] loader_input = uart_data;
-  wire       loader_clk   = (uart_addr == 8'h37) && uart_write;
-  wire loader_reset = loader_conf[0];
+  // Dynamic game loading: SPI iosys_retrocade takes priority over UART.
+  // spi_loading_started is a 1-cycle pulse on the rising edge of spi_rom_loading
+  // that resets the GameLoader so it re-parses the iNES header for the new ROM.
+  reg  spi_rom_loading_prev;
+  always @(posedge clk) spi_rom_loading_prev <= spi_rom_loading;
+  wire spi_loading_started = spi_rom_loading & ~spi_rom_loading_prev;
+
+  // SPI ROM byte handshake: latch incoming byte immediately, but only release it
+  // to GameLoader when MemoryController is not busy.  Without this gate, loader_clk
+  // can coincide with ram_busy=1 and the MemoryController silently drops the write.
+  reg [7:0] spi_byte_held;
+  reg       spi_byte_ready;
+  always @(posedge clk) begin
+    if (!sys_resetn || spi_loading_started) begin
+      spi_byte_ready <= 1'b0;
+    end else begin
+      if (spi_rom_do_valid) begin
+        spi_byte_held  <= spi_rom_do;
+        spi_byte_ready <= 1'b1;
+      end else if (spi_byte_ready && !ram_busy) begin
+        spi_byte_ready <= 1'b0;
+      end
+    end
+  end
+  wire spi_loader_clk  = spi_byte_ready && !ram_busy;
+
+  wire [7:0] loader_input = spi_rom_loading ? spi_byte_held  : uart_data;
+  wire       loader_clk   = spi_rom_loading ? spi_loader_clk
+                                            : (uart_addr == 8'h37) && uart_write;
+  wire       loader_reset = loader_conf[0] | spi_loading_started;
 `endif
 
   reg  [7:0] loader_btn, loader_btn_2;
@@ -232,6 +271,52 @@ module NES_Tang20k(
         .mem_refresh(loader_refresh), .mapper_flags(mapper_flags), 
         .done(loader_done), .error(loader_fail));
 
+  // ============================================================================
+  // FPGA-Companion SPI iosys — Phase 2: ROM stream wired into game_loader.
+  //   rom_do/rom_do_valid feed loader_input/loader_clk when spi_rom_loading=1.
+  //   UART loader path is the fallback when spi_rom_loading=0.
+  //
+  //   hclk: iosys clocks its overlay output on the HDMI pixel clock to match
+  //   nes2hdmi timing. clk_p (74.25 MHz, 720p pixel clock) is the right one.
+  //
+  //   Phase 4: overlay_x/y come from nes2hdmi (NES pixel space). overlay enable
+  //   + overlay_color feed back into nes2hdmi to blend the OSD onto HDMI output.
+  // ============================================================================
+  wire        spi_rom_loading;
+  wire [7:0]  spi_rom_do;
+  wire        spi_rom_do_valid;
+  wire        spi_overlay;
+  wire [14:0] spi_overlay_color;
+  wire [7:0]  hdmi_overlay_x;
+  wire [7:0]  hdmi_overlay_y;
+  wire [11:0] spi_hid1, spi_hid2;
+
+  iosys_retrocade #(
+    .CORE_ID (8'h07),          // 7 = nestang (NES)
+    .FREQ    (FREQ)
+  ) iosys_inst (
+    .clk           (clk),
+    .hclk          (clk_p),    // HDMI pixel clock, drives overlay output timing
+    .resetn        (sys_resetn),
+
+    .m0s           (m0s),
+
+    .overlay       (spi_overlay),
+    .overlay_x     (hdmi_overlay_x),  // NES pixel x from nes2hdmi (0..255)
+    .overlay_y     (hdmi_overlay_y),  // NES pixel y from nes2hdmi (0..239)
+    .overlay_color (spi_overlay_color),
+
+    .hid1          (spi_hid1),
+    .hid2          (spi_hid2),
+
+    .sd_clk        (sd_clk),
+    .sd_cmd        (sd_cmd),
+    .sd_dat        (sd_dat),
+
+    .rom_loading   (spi_rom_loading),
+    .rom_do        (spi_rom_do),
+    .rom_do_valid  (spi_rom_do_valid)
+  );
   // The NES machine
   // nes_ce  / 0 \___/ 1 \___/ 2 \___/ 3 \___/ 4 \___/ 5 \___/ 0 \___/
   // MemCtrl |run_mem|mem_cmd|       |       |  Dout |       |run_mem|
@@ -328,7 +413,8 @@ module NES_Tang20k(
         .testing(ram_testing), .fail_high(fail_high), .fail_low(fail_low), .test_state(test_state),
 
         .DDR3_DQ(DDR3_DQ), .DDR3_DQS(DDR3_DQS), .DDR3_A(DDR3_A), .DDR3_BA(DDR3_BA), 
-        .DDR3_nCS(DDR3_nCS), .DDR3_nWE(DDR3_nWE), .DDR3_nRAS(DDR3_nRAS), .DDR3_nCAS(DDR3_nCAS), 
+        .DDR3_nCS(DDR3_nCS),
+        .DDR3_nWE(DDR3_nWE), .DDR3_nRAS(DDR3_nRAS), .DDR3_nCAS(DDR3_nCAS), 
         .DDR3_CK(DDR3_CK), .DDR3_nRESET(DDR3_nRESET), .DDR3_CKE(DDR3_CKE), 
         .DDR3_ODT(DDR3_ODT), .DDR3_DM(DDR3_DM)
 );
@@ -352,6 +438,12 @@ nes2hdmi u_hdmi (
     .osd_addr(osd_addr),
     .osd_din(osd_din),
     .osd_we(osd_we),
+
+    // FPGA-Companion SPI overlay (Phase 4)
+    .overlay(spi_overlay),
+    .overlay_x(hdmi_overlay_x),
+    .overlay_y(hdmi_overlay_y),
+    .overlay_color(spi_overlay_color),
 
     .clk_pixel(clk_p),
     .clk_5x_pixel(clk_p5),

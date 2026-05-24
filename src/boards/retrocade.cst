@@ -22,16 +22,13 @@ IO_PORT "sys_resetn_btn" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 IO_LOC  "d7" N9;
 IO_PORT "d7" IO_TYPE=LVCMOS33 PULL_MODE=UP;
 
-// === UART — routed to PMOD bottom row for an external 3.3 V USB-UART module
-//     (nes.py @ 921600 baud loads the ROM and prints debug info on TXD). The
-//     ESP32 lines (E14/C9) are intentionally NOT used here so FPGA-Companion
-//     HID over USB-CDC doesn't have to be disabled. Wire your USB-UART as:
-//       USB-UART TX  -> PMOD_IOB0 (L8)   [FPGA UART_RXD]
-//       USB-UART RX  <- PMOD_IOB1 (M6)   [FPGA UART_TXD]
-//       USB-UART GND -> PMOD GND
-IO_LOC  "UART_RXD" L8;
+// === UART — routed to ESP32 TX/RX pads for FPGA Companion ROM streaming
+//     FPGA Companion streams NES ROMs over UART at 921600 baud (nes.py protocol).
+//     ESP32 TX (GPIO43) -> FPGA E14  [FPGA UART_RXD]
+//     ESP32 RX (GPIO44) <- FPGA C9   [FPGA UART_TXD]
+IO_LOC  "UART_RXD" E14;
 IO_PORT "UART_RXD" IO_TYPE=LVCMOS33 PULL_MODE=UP;
-IO_LOC  "UART_TXD" M6;
+IO_LOC  "UART_TXD" C9;
 IO_PORT "UART_TXD" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 
 // === HDMI TMDS — Papilio Retrocade carrier ===
@@ -95,6 +92,12 @@ IO_LOC "DDR3_CKE" J2;
 IO_PORT "DDR3_CKE" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
 IO_LOC "DDR3_nWE" L2;
 IO_PORT "DDR3_nWE" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
+// DDR3_nCS is hardwired to 1'b0 in ddr3_controller.v (single-rank SoM, CS tied
+// LOW on-module). The Tang Primer 20K SoM does NOT route CS_n to an FPGA pin,
+// so no IO_LOC. We still constrain IO_TYPE/BANK_VCCIO so Gowin places the
+// OBUF in a 1.5V SSTL15 bank rather than auto-picking an LVCMOS18 bank
+// (which triggers PR2042 BankVccio conflict).
+IO_PORT "DDR3_nCS" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
 IO_LOC "DDR3_nCAS" R6;
 IO_PORT "DDR3_nCAS" IO_TYPE=SSTL15 PULL_MODE=NONE DRIVE=8 BANK_VCCIO=1.5;
 IO_LOC "DDR3_nRAS" R4;
@@ -151,3 +154,38 @@ IO_PORT "led" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
 
 // Fix location of PLL as it impacts write/read leveling timing
 INS_LOC "pll_nes/rpll_inst" PLL_L[0];
+
+
+// =============================================================================
+// FPGA-Companion SPI bus (m0s) + SD card — added for Phase 1 of v0.4+SPI port.
+// Pin assignments cross-verified against snestang/src/papilioarcade/snestang.cst
+// and the parked nestang papilioarcade branch. Drives iosys_retrocade.v.
+//
+// m0s[0]=MISO, m0s[1]=MOSI, m0s[2]=SS, m0s[3]=CLK, m0s[4]=IRQn, m0s[5]=flash_cs
+// =============================================================================
+IO_LOC  "m0s[0]" J11;
+IO_PORT "m0s[0]" IO_TYPE=LVCMOS33;
+IO_LOC  "m0s[1]" B11;
+IO_PORT "m0s[1]" IO_TYPE=LVCMOS33;
+IO_LOC  "m0s[2]" A12;
+IO_PORT "m0s[2]" IO_TYPE=LVCMOS33;
+IO_LOC  "m0s[3]" A11;
+IO_PORT "m0s[3]" IO_TYPE=LVCMOS33;
+IO_LOC  "m0s[4]" C11;
+IO_PORT "m0s[4]" IO_TYPE=LVCMOS33;
+IO_LOC  "m0s[5]" F10;
+IO_PORT "m0s[5]" IO_TYPE=LVCMOS33;
+
+// Physical SD card slot on the Retrocade carrier
+IO_LOC  "sd_clk"    N10;
+IO_PORT "sd_clk"    IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_cmd"    R14;      // MOSI
+IO_PORT "sd_cmd"    IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat[0]" M8;       // MISO
+IO_PORT "sd_dat[0]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat[1]" M7;
+IO_PORT "sd_dat[1]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat[2]" M10;
+IO_PORT "sd_dat[2]" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC  "sd_dat[3]" N11;      // CS
+IO_PORT "sd_dat[3]" IO_TYPE=LVCMOS33 PULL_MODE=UP;

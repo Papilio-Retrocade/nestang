@@ -22,6 +22,14 @@ module nes2hdmi (
     input [7:0] osd_din,    // data input
     input osd_we,           // write enable
 
+    // FPGA-Companion SPI overlay (Phase 4) — replaces full frame when overlay=1.
+    // iosys_retrocade reads overlay_color at (overlay_x, overlay_y) with 2-cycle
+    // hclk pipeline latency. overlay_x/y are NES pixel coords (0..255 / 0..239).
+    input          overlay,
+    output [7:0]   overlay_x,
+    output [7:0]   overlay_y,
+    input [14:0]   overlay_color,  // BGR5
+
 	// video clocks
 	input clk_pixel,
 	input clk_5x_pixel,
@@ -154,6 +162,9 @@ module nes2hdmi (
     // x is incremented whenver xload is 1
     assign y = ONE_THIRD[cy];
     assign mem_portB_addr = {y, x};
+    // SPI overlay coords (NES pixel space, 0..255 / 0..239)
+    assign overlay_x = x;
+    assign overlay_y = y;
     // assign led = ~{2'b0, mem_portB_rdata}; 
     reg [23:0] NES_PALETTE [0:63];
     // Mix ratio of border pixels for 8x7 pixel aspect ratio
@@ -224,7 +235,13 @@ module nes2hdmi (
         mix <= next_mix;
 
         // 2 - mix rgb and output
-        if (r_osd_active)
+        // SPI overlay (FPGA-Companion menu/OSD) takes priority over everything.
+        // overlay_color is BGR5: bits [4:0]=B, [9:5]=G, [14:10]=R. Pad to RGB8.
+        if (overlay)
+            rgb <= {overlay_color[4:0], 3'b0,
+                    overlay_color[9:5], 3'b0,
+                    overlay_color[14:10], 3'b0};
+        else if (r_osd_active)
             rgb <= osd_sr[0] ? 24'h808080 : 24'h260604;
         else if (r2_active) begin
             if (asp8x7_on && mix)
