@@ -35,11 +35,11 @@ module mcu_spi (
 // -> data is read on falling clock edge
 
 // bit/byte counter
-reg [3:0] spi_cnt;
+reg [3:0] spi_cnt          = 4'd0;
 
-reg [7:0] spi_data_in;
-reg [6:0] spi_sr_in;
-reg spi_data_in_ready;
+reg [7:0] spi_data_in      = 8'h0;
+reg [6:0] spi_sr_in        = 7'h0;
+reg       spi_data_in_ready = 1'b0;
 
 // read data on falling edge of spi clock
 always @(negedge spi_io_clk or posedge spi_io_ss) begin
@@ -69,15 +69,17 @@ always @(negedge spi_io_clk or posedge spi_io_ss) begin
 end // always @ (negedge spi_io_clk or posedge spi_io_ss)
    
 reg [7:0] spi_in_data;
-assign mcu_start = spi_in_cnt == 2;  
-assign mcu_dout = spi_in_data;
-     
 reg [7:0] spi_target;
 reg [3:0] spi_in_cnt;
 
-always @(posedge clk) begin
-   reg [1:0] spi_data_in_readyD;
+// 2-stage synchronizer for spi_data_in_ready (negedge -> posedge clock domain crossing)
+// Declared at module level (not as a local variable inside always) for simulator compatibility.
+reg [1:0] spi_data_in_readyD = 2'b00;
 
+assign mcu_start = spi_in_cnt == 2;  
+assign mcu_dout = spi_in_data;
+
+always @(posedge clk) begin
    spi_data_in_readyD <= { spi_data_in_readyD[0], spi_data_in_ready };
 
    mcu_sys_strobe    <= 1'b0;
