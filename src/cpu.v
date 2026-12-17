@@ -206,6 +206,10 @@ module CPU(input clk, input ce, input reset,
   wire IsBranchCycle1 = (IR[4:0] == 5'b10000) && State[0];
 
   // Compute next state.
+  wire [15:0] AX;
+  wire AXCarry;
+AddressGenerator addgen(clk, ce, AddrCtrl, {IrFlags[0], IrFlags[1]}, DIN, T, X, Y, AX, AXCarry);
+
   reg [2:0] NextState = 0;
   always @(*)  begin
     case (StateCtrl)
@@ -215,10 +219,6 @@ module CPU(input clk, input ce, input reset,
     3: NextState = (JumpNoOverflow ? 3'd0 : 3'd4);
     endcase
   end
-
-  wire [15:0] AX;
-  wire AXCarry;
-AddressGenerator addgen(clk, ce, AddrCtrl, {IrFlags[0], IrFlags[1]}, DIN, T, X, Y, AX, AXCarry);
 
 // Microcode table has a 1 clock latency (block ram).
 MicroCodeTable micro2(clk, ce, reset, NextIR, NextState, MicroCode);
@@ -242,9 +242,6 @@ end
 // Program counter
 ProgramCounter pc(clk, ce, LoadPC, GotInterrupt, DIN, T, PC, JumpNoOverflow);
 
-always @(posedge clk) if (!reset && ce && (PC == 'hc071 || PC == 'hc072)) begin
-    $write("pc=c071/c072");
-end
 
 reg IsNMIInterrupt = 0;
 reg LastNMI = 0;
