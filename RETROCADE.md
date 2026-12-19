@@ -4,7 +4,7 @@ NESTang (nand2mario, GPL-3.0) NES core and mappers, unchanged, wrapped in the Re
 [snescore](https://github.com/Papilio-Retrocade/snescore) (branch `retrocade`): ESP32-S3 FPGA-Companion link,
 `.nes` loading from the SD card inside the FPGA, 16-bit external SDRAM, HDMI 720p.
 
-Status: **builds, simulated, not yet tested on the board** (Dec 19 2026).
+Status: **works on the board** (Dec 19 2026, SRAM load): Super Mario Bros. plays with an Xbox BLE pad. Audio, other mappers and flash are untested.
 
 ## Build
 
@@ -18,7 +18,7 @@ Gowin 1.9.11.03 (Education), `gw_sh build_retrocade.tcl` (about 4 minutes). Outp
 | BSRAM | 29/46 | 31/46 |
 | fclk (64.8 MHz) | 129 MHz | 143 MHz |
 | clk (21.6 MHz) | 29.8 MHz | 29.9 MHz |
-| hclk (74.25 MHz) | 78.9 MHz | 76.1 MHz (1.8 MHz of slack: watch it) |
+| hclk (74.25 MHz) | 78.9 MHz | 74.8 MHz in the last build (0.5 MHz of slack: check HDMI after every build) |
 
 The Nano baseline needs one pin-file change under this Gowin version (`s1` gets `IO_TYPE=LVCMOS33`), otherwise place and
 route stops at a bank 3 voltage conflict.
@@ -38,11 +38,14 @@ route stops at a bank 3 voltage conflict.
 ## Use
 
 SD card: `.nes` files (for example in a `nes/` folder). Pick a file in the OSD, Companion mounts it, the FPGA reads it.
-Pads: Companion's two pads. NES A/B on the first and third action buttons, turbo A/B on the other two, NES Select on L
-(Companion keeps the pad's Select for its OSD). No Companion changes needed (v2.2.9 has the NES menu).
+Pads: Companion's two pads, button order fixed to 0 (`sysctrl.v`). On an Xbox BLE pad: **A = NES A, B or X = NES B, View = Select,
+right stick click = Start**, D-pad moves (Y, LB, RB also act as directions: Companion's mapping). Companion never forwards Menu
+(it opens the OSD), so Start is a stopgap; no turbo. The proper fix belongs in FPGA-Companion (hid.c, core_nes.c). v2.2.9 has the NES menu.
 No data in flash. DDR3 not used.
 
-## Debug boxes (top left)
+## Debug boxes (top left, off by default)
+
+Uncomment `RETROCADE_DEBUG` in `src/retrocade/config.vh`.
 
 Row 1: SDRAM ready, NES PLL lock, HDMI PLL lock, loading seen, loader done, ROM present.
 Row 2: SD busy seen, SD data seen, SD done seen, byte offered seen, loader error, NES running.
@@ -55,4 +58,4 @@ Command is in the file header. It needs a copy of `game_loader.v` with the `stat
 
 ## Not done
 
-Saves, FDS, Zapper, SD folder browsing tweaks, flash entry. Test on the board.
+Saves, FDS, Zapper, turbo buttons, audio check, mapper coverage beyond NROM (MMC1/3/5 carts), flash entry.
