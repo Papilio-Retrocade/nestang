@@ -279,9 +279,10 @@ companion_nes #(.CORE_ID(8'h07)) companion (
 `endif
 );
 
-// Joypads. joy bits (SNES layout): 0 B/A button, 1 second button, 2 select, 3 start, 4 up, 5 down,
-// 6 left, 7 right, 8 and 9 the other two buttons (turbo A / turbo B), 10 L, 11 R.
-// Companion keeps the pad's Select for its OSD, so NES Select is also on L.
+// Joypads. joy bits (SNES layout): 0 first action button (NES A), 1 second (NES B), 2 select, 3 start, 4 up, 5 down,
+// 6 left, 7 right, 8 and 9 the other two action buttons (turbo A / turbo B), 10 and 11 the extra buttons.
+// Companion keeps one button for its OSD (Menu on an Xbox pad) and never forwards it, so Start would be
+// missing: Start is also on joy[10] (left stick click on an Xbox pad, as in the arcade ports). View = Select.
 wire auto_a, auto_b, auto_a2, auto_b2;
 Autofire af_a  (.clk(clk), .resetn(sys_resetn), .btn(joy1[8]), .out(auto_a));
 Autofire af_b  (.clk(clk), .resetn(sys_resetn), .btn(joy1[9]), .out(auto_b));
@@ -290,8 +291,8 @@ Autofire af_b2 (.clk(clk), .resetn(sys_resetn), .btn(joy2[9]), .out(auto_b2));
 
 always @(posedge clk) begin
     if (joypad_strobe) begin
-        joypad_bits  <= {joy1[7:3], joy1[2] | joy1[10], joy1[1] | auto_b,  joy1[0] | auto_a};
-        joypad_bits2 <= {joy2[7:3], joy2[2] | joy2[10], joy2[1] | auto_b2, joy2[0] | auto_a2};
+        joypad_bits  <= {joy1[7:4], joy1[3] | joy1[10], joy1[2], joy1[1] | auto_b,  joy1[0] | auto_a};
+        joypad_bits2 <= {joy2[7:4], joy2[3] | joy2[10], joy2[2], joy2[1] | auto_b2, joy2[0] | auto_a2};
     end
     if (!joypad_clock[0] && last_joypad_clock[0])
         joypad_bits <= {1'b1, joypad_bits[7:1]};
