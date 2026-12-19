@@ -1,0 +1,639 @@
+*** GOWIN Tcl Command Line Console  *** 
+current device: GW2A-18C  GW2A-LV18PG256C8/I7
+add new file: "src/retrocade/config.vh"
+add new file: "src/retrocade/config.v"
+add new file: "src/retrocade/nestang_retrocade_top.sv"
+add new file: "src/retrocade/nestang.cst"
+add new file: "src/retrocade/nestang.sdc"
+add new file: "src/retrocade/gowin_pll_nes.v"
+add new file: "src/retrocade/gowin_pll_hdmi.v"
+add new file: "src/retrocade/sdram_nes.v"
+add new file: "src/retrocade/companion_nes.v"
+add new file: "src/retrocade/nes_rom_feeder.v"
+add new file: "src/retrocade/sector_dpram.v"
+add new file: "src/mistle/mcu_spi.v"
+add new file: "src/mistle/sysctrl.v"
+add new file: "src/mistle/hid.v"
+add new file: "src/mistle/osd_u8g2.v"
+add new file: "src/mistle/sd_card.v"
+add new file: "src/mistle/sd_rw.v"
+add new file: "src/mistle/sdcmd_ctrl.v"
+add new file: "src/apu.v"
+add new file: "src/autofire.v"
+add new file: "src/cart.sv"
+add new file: "src/compat.v"
+add new file: "src/dpram.v"
+add new file: "src/EEPROM_24C0x.sv"
+add new file: "src/game_loader.v"
+add new file: "src/hdmi2/audio_clock_regeneration_packet.sv"
+add new file: "src/hdmi2/audio_info_frame.sv"
+add new file: "src/hdmi2/audio_sample_packet.sv"
+add new file: "src/hdmi2/auxiliary_video_information_info_frame.sv"
+add new file: "src/hdmi2/hdmi.sv"
+add new file: "src/hdmi2/packet_assembler.sv"
+add new file: "src/hdmi2/packet_picker.sv"
+add new file: "src/hdmi2/serializer.sv"
+add new file: "src/hdmi2/source_product_description_info_frame.sv"
+add new file: "src/hdmi2/tmds_channel.sv"
+add new file: "src/mappers/generic.sv"
+add new file: "src/mappers/iir_filter.v"
+add new file: "src/mappers/JYCompany.sv"
+add new file: "src/mappers/misc.sv"
+add new file: "src/mappers/MMC1.sv"
+add new file: "src/mappers/MMC2.sv"
+add new file: "src/mappers/MMC3.sv"
+add new file: "src/mappers/MMC5.sv"
+add new file: "src/mappers/Namco.sv"
+add new file: "src/mappers/Sachen.sv"
+add new file: "src/mappers/Sunsoft.sv"
+add new file: "src/nes.v"
+add new file: "src/nes2hdmi.sv"
+add new file: "src/ppu.v"
+add new file: "src/t65/T65.v"
+add new file: "src/t65/T65_ALU.v"
+add new file: "src/t65/T65_MCode.v"
+add new file: "src/t65/T65_Pack.v"
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\config.vh'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\config.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\gowin_pll_nes.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\gowin_pll_hdmi.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\sdram_nes.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\companion_nes.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\nes_rom_feeder.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\retrocade\sector_dpram.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mistle\mcu_spi.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mistle\sysctrl.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mistle\hid.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mistle\osd_u8g2.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mistle\sd_card.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mistle\sd_rw.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mistle\sdcmd_ctrl.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\apu.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\autofire.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\cart.sv'
+Undeclared symbol 'ss5b_audio', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":736)
+Undeclared symbol 'n163_audio', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":1391)
+Undeclared symbol 'n163_data', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":1394)
+Undeclared symbol 'mmc5_audio', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":1756)
+Undeclared symbol 'fds_audio', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":1757)
+Undeclared symbol 'vrc7_audio', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":1758)
+Undeclared symbol 'vrc6_audio', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":1759)
+Undeclared symbol 'fds_data', assumed default net type 'wire'("C:\development\nestang-retrocade\src\cart.sv":1763)
+WARN  (EX3638) : 'ss5b_audio' is already implicitly declared on line 736("C:\development\nestang-retrocade\src\cart.sv":1766)
+WARN  (EX3638) : 'n163_audio' is already implicitly declared on line 1391("C:\development\nestang-retrocade\src\cart.sv":1778)
+WARN  (EX3638) : 'n163_data' is already implicitly declared on line 1394("C:\development\nestang-retrocade\src\cart.sv":1779)
+WARN  (EX3638) : 'mmc5_audio' is already implicitly declared on line 1756("C:\development\nestang-retrocade\src\cart.sv":1793)
+WARN  (EX3638) : 'fds_audio' is already implicitly declared on line 1757("C:\development\nestang-retrocade\src\cart.sv":1808)
+WARN  (EX3638) : 'fds_data' is already implicitly declared on line 1763("C:\development\nestang-retrocade\src\cart.sv":1809)
+WARN  (EX3638) : 'vrc7_audio' is already implicitly declared on line 1758("C:\development\nestang-retrocade\src\cart.sv":1822)
+WARN  (EX3638) : 'vrc6_audio' is already implicitly declared on line 1759("C:\development\nestang-retrocade\src\cart.sv":1834)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\compat.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\dpram.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\EEPROM_24C0x.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\game_loader.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\audio_clock_regeneration_packet.sv'
+WARN  (EX2478) : Non-net output port 'clk_audio_counter_wrap' cannot be initialized at declaration in SystemVerilog mode("C:\development\nestang-retrocade\src\hdmi2\audio_clock_regeneration_packet.sv":13)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\audio_info_frame.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\audio_sample_packet.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\auxiliary_video_information_info_frame.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\hdmi.sv'
+WARN  (EX2478) : Non-net output port 'cx' cannot be initialized at declaration in SystemVerilog mode("C:\development\nestang-retrocade\src\hdmi2\hdmi.sv":81)
+WARN  (EX2478) : Non-net output port 'cy' cannot be initialized at declaration in SystemVerilog mode("C:\development\nestang-retrocade\src\hdmi2\hdmi.sv":82)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\packet_assembler.sv'
+WARN  (EX2478) : Non-net output port 'counter' cannot be initialized at declaration in SystemVerilog mode("C:\development\nestang-retrocade\src\hdmi2\packet_assembler.sv":11)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\serializer.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\source_product_description_info_frame.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\hdmi2\tmds_channel.sv'
+WARN  (EX2478) : Non-net output port 'tmds' cannot be initialized at declaration in SystemVerilog mode("C:\development\nestang-retrocade\src\hdmi2\tmds_channel.sv":16)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\generic.sv'
+WARN  (EX3628) : Redeclaration of ANSI port 'prg_allow' is not allowed("C:\development\nestang-retrocade\src\mappers\generic.sv":928)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\iir_filter.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\JYCompany.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\misc.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\MMC1.sv'
+WARN  (EX3069) : Potential always loop found("C:\development\nestang-retrocade\src\mappers\MMC1.sv":270)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\MMC2.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\MMC3.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\MMC5.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\Namco.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\Sachen.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\mappers\Sunsoft.sv'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\nes.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\nes2hdmi.sv'
+Undeclared symbol 'tmdsClk', assumed default net type 'wire'("C:\development\nestang-retrocade\src\nes2hdmi.sv":237)
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\ppu.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\t65\T65_Pack.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\t65\T65.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\t65\T65_ALU.v'
+Analyzing Verilog file 'C:\development\nestang-retrocade\src\t65\T65_MCode.v'
+Compiling module 'nestang_retrocade_top'("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":14)
+Compiling module 'gowin_pll_nes'("C:\development\nestang-retrocade\src\retrocade\gowin_pll_nes.v":10)
+Compiling module 'gowin_pll_hdmi'("C:\development\nestang-retrocade\src\retrocade\gowin_pll_hdmi.v":10)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 8("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":78)
+Compiling module 'NES'("C:\development\nestang-retrocade\src\nes.v":73)
+Compiling module 'T65'("C:\development\nestang-retrocade\src\t65\T65.v":132)
+Compiling module 'T65_MCode'("C:\development\nestang-retrocade\src\t65\T65_MCode.v":55)
+Compiling module 'T65_ALU'("C:\development\nestang-retrocade\src\t65\T65_ALU.v":55)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 5("C:\development\nestang-retrocade\src\t65\T65_ALU.v":143)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 5("C:\development\nestang-retrocade\src\t65\T65_ALU.v":146)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 8("C:\development\nestang-retrocade\src\t65\T65_ALU.v":217)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\t65\T65_ALU.v":219)
+WARN  (EX3791) : Expression size 17 truncated to fit in target size 16("C:\development\nestang-retrocade\src\t65\T65.v":376)
+WARN  (EX3791) : Expression size 17 truncated to fit in target size 16("C:\development\nestang-retrocade\src\t65\T65.v":402)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 16("C:\development\nestang-retrocade\src\t65\T65.v":404)
+WARN  (EX3791) : Expression size 17 truncated to fit in target size 16("C:\development\nestang-retrocade\src\t65\T65.v":407)
+WARN  (EX3791) : Expression size 17 truncated to fit in target size 16("C:\development\nestang-retrocade\src\t65\T65.v":414)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\t65\T65.v":420)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 8("C:\development\nestang-retrocade\src\t65\T65.v":422)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\t65\T65.v":519)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\t65\T65.v":524)
+WARN  (EX3791) : Expression size 10 truncated to fit in target size 9("C:\development\nestang-retrocade\src\t65\T65.v":525)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\t65\T65.v":535)
+WARN  (EX3791) : Expression size 4 truncated to fit in target size 3("C:\development\nestang-retrocade\src\t65\T65.v":651)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 2 for port 'Mode'("C:\development\nestang-retrocade\src\nes.v":272)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'BCD_en'("C:\development\nestang-retrocade\src\nes.v":273)
+WARN  (EX3670) : Actual bit length 16 differs from formal bit length 24 for port 'A'("C:\development\nestang-retrocade\src\nes.v":287)
+Compiling module 'DmaController'("C:\development\nestang-retrocade\src\nes.v":21)
+Compiling module 'APU'("C:\development\nestang-retrocade\src\apu.v":781)
+Compiling module 'SquareChan'("C:\development\nestang-retrocade\src\apu.v":117)
+Compiling module 'LenCounterUnit'("C:\development\nestang-retrocade\src\apu.v":4)
+Compiling module 'EnvelopeUnit'("C:\development\nestang-retrocade\src\apu.v":65)
+Compiling module 'TriangleChan'("C:\development\nestang-retrocade\src\apu.v":266)
+Compiling module 'NoiseChan'("C:\development\nestang-retrocade\src\apu.v":375)
+Compiling module 'DmcChan'("C:\development\nestang-retrocade\src\apu.v":485)
+Compiling module 'APUMixer'("C:\development\nestang-retrocade\src\apu.v":1031)
+Compiling module 'FrameCtr'("C:\development\nestang-retrocade\src\apu.v":665)
+Compiling module 'PPU'("C:\development\nestang-retrocade\src\ppu.v":594)
+Compiling module 'ClockGen'("C:\development\nestang-retrocade\src\ppu.v":110)
+Compiling module 'LoopyGen'("C:\development\nestang-retrocade\src\ppu.v":7)
+Compiling module 'BgPainter'("C:\development\nestang-retrocade\src\ppu.v":475)
+Compiling module 'SpriteRAM'("C:\development\nestang-retrocade\src\ppu.v":280)
+Extracting RAM for identifier 'sprtemp'("C:\development\nestang-retrocade\src\ppu.v":298)
+Extracting RAM for identifier 'oam'("C:\development\nestang-retrocade\src\ppu.v":302)
+Compiling module 'SpriteAddressGen'("C:\development\nestang-retrocade\src\ppu.v":424)
+Compiling module 'SpriteSet'("C:\development\nestang-retrocade\src\ppu.v":243)
+Compiling module 'Sprite'("C:\development\nestang-retrocade\src\ppu.v":203)
+Compiling module 'PixelMuxer'("C:\development\nestang-retrocade\src\ppu.v":543)
+Compiling module 'PaletteRam'("C:\development\nestang-retrocade\src\ppu.v":560)
+Extracting RAM for identifier 'palette'("C:\development\nestang-retrocade\src\ppu.v":570)
+WARN  (EX3073) : Port 'prg_allow' remains unconnected for this instance("C:\development\nestang-retrocade\src\cart.sv":154)
+Compiling module 'cart_top'("C:\development\nestang-retrocade\src\cart.sv":18)
+WARN  (EX2882) : Tri0 is synthesized as pulldown : might cause synthesis - simulation differences("C:\development\nestang-retrocade\src\cart.sv":1695)
+Compiling module 'MMC0'("C:\development\nestang-retrocade\src\mappers\generic.sv":4)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":44)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":72)
+Compiling module 'MMC1'("C:\development\nestang-retrocade\src\mappers\MMC1.sv":4)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\MMC1.sv":45)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":103)
+Compiling module 'Mapper28'("C:\development\nestang-retrocade\src\mappers\generic.sv":889)
+Compiling module 'Mapper30'("C:\development\nestang-retrocade\src\mappers\generic.sv":119)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":159)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":167)
+Compiling module 'Mapper32'("C:\development\nestang-retrocade\src\mappers\misc.sv":503)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":543)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":198)
+Compiling module 'MMC2'("C:\development\nestang-retrocade\src\mappers\MMC2.sv":4)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\MMC2.sv":45)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":229)
+Compiling module 'MMC3'("C:\development\nestang-retrocade\src\mappers\MMC3.sv":195)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\MMC3.sv":237)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":265)
+Compiling module 'MMC4'("C:\development\nestang-retrocade\src\mappers\MMC2.sv":164)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\MMC2.sv":205)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":296)
+Compiling module 'Mapper13'("C:\development\nestang-retrocade\src\mappers\generic.sv":57)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":97)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":369)
+Compiling module 'Mapper15'("C:\development\nestang-retrocade\src\mappers\misc.sv":4)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":44)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":400)
+Compiling module 'Mapper16'("C:\development\nestang-retrocade\src\mappers\misc.sv":106)
+Compiling module 'EEPROM_24C0x'("C:\development\nestang-retrocade\src\EEPROM_24C0x.sv":4)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":434)
+Compiling module 'Mapper18'("C:\development\nestang-retrocade\src\mappers\misc.sv":311)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":353)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":471)
+Compiling module 'Mapper34'("C:\development\nestang-retrocade\src\mappers\generic.sv":312)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":352)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":502)
+Compiling module 'Mapper41'("C:\development\nestang-retrocade\src\mappers\misc.sv":875)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":915)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":533)
+Compiling module 'Mapper42'("C:\development\nestang-retrocade\src\mappers\misc.sv":627)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":668)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":564)
+Compiling module 'Mapper65'("C:\development\nestang-retrocade\src\mappers\misc.sv":734)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":775)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":595)
+Compiling module 'Mapper66'("C:\development\nestang-retrocade\src\mappers\generic.sv":210)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":627)
+Compiling module 'Mapper67'("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":327)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":368)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":658)
+Compiling module 'Mapper68'("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":469)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":510)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":689)
+Compiling module 'Mapper69'("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":2)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":43)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":720)
+Compiling module 'Mapper71'("C:\development\nestang-retrocade\src\mappers\generic.sv":394)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":434)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":751)
+Compiling module 'Mapper72'("C:\development\nestang-retrocade\src\mappers\misc.sv":1149)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":1189)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":782)
+Compiling module 'Mapper77'("C:\development\nestang-retrocade\src\mappers\generic.sv":476)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":516)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":813)
+Compiling module 'Mapper78'("C:\development\nestang-retrocade\src\mappers\generic.sv":549)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":589)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":844)
+Compiling module 'Mapper79'("C:\development\nestang-retrocade\src\mappers\generic.sv":637)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":876)
+Compiling module 'Mapper83'("C:\development\nestang-retrocade\src\mappers\misc.sv":1841)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":907)
+Compiling module 'Mapper89'("C:\development\nestang-retrocade\src\mappers\generic.sv":715)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":755)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":938)
+Compiling module 'Mapper107'("C:\development\nestang-retrocade\src\mappers\generic.sv":821)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\generic.sv":861)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":969)
+Compiling module 'Mapper111'("C:\development\nestang-retrocade\src\mappers\misc.sv":1766)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":1808)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1000)
+Compiling module 'Mapper165'("C:\development\nestang-retrocade\src\mappers\MMC3.sv":533)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\MMC3.sv":575)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1031)
+Compiling module 'Mapper218'("C:\development\nestang-retrocade\src\mappers\misc.sv":947)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":987)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1062)
+Compiling module 'Mapper228'("C:\development\nestang-retrocade\src\mappers\misc.sv":999)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":1039)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1093)
+Compiling module 'Mapper234'("C:\development\nestang-retrocade\src\mappers\misc.sv":1070)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":1110)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1126)
+Compiling module 'Rambo1'("C:\development\nestang-retrocade\src\mappers\MMC3.sv":4)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\MMC3.sv":47)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1157)
+Compiling module 'NesEvent'("C:\development\nestang-retrocade\src\mappers\MMC1.sv":164)
+WARN  (EX2565) : Input 'chr_read' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\mappers\MMC1.sv":221)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1188)
+Compiling module 'N163'("C:\development\nestang-retrocade\src\mappers\Namco.sv":3)
+Compiling module 'MAPN163'("C:\development\nestang-retrocade\src\mappers\Namco.sv":93)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'neschr_rd'("C:\development\nestang-retrocade\src\mappers\Namco.sv":70)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'neschr_wr'("C:\development\nestang-retrocade\src\mappers\Namco.sv":71)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'cfg_boot'("C:\development\nestang-retrocade\src\mappers\Namco.sv":74)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1375)
+Compiling module 'Mapper162'("C:\development\nestang-retrocade\src\mappers\misc.sv":1227)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":1267)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1408)
+Compiling module 'Nanjing'("C:\development\nestang-retrocade\src\mappers\misc.sv":1380)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1439)
+Compiling module 'Mapper164'("C:\development\nestang-retrocade\src\mappers\misc.sv":1310)
+WARN  (EX3780) : Using initial value of 'flags_out' since it is never assigned("C:\development\nestang-retrocade\src\mappers\misc.sv":1350)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1474)
+Compiling module 'Sachen8259'("C:\development\nestang-retrocade\src\mappers\Sachen.sv":5)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1506)
+Compiling module 'SachenJV001'("C:\development\nestang-retrocade\src\mappers\Sachen.sv":149)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1538)
+Compiling module 'SachenNROM'("C:\development\nestang-retrocade\src\mappers\Sachen.sv":266)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1569)
+Compiling module 'JYCompany'("C:\development\nestang-retrocade\src\mappers\JYCompany.sv":35)
+Extracting RAM for identifier 'prg_bank'("C:\development\nestang-retrocade\src\mappers\JYCompany.sv":94)
+Extracting RAM for identifier 'chr_bank'("C:\development\nestang-retrocade\src\mappers\JYCompany.sv":95)
+Extracting RAM for identifier 'name_bank'("C:\development\nestang-retrocade\src\mappers\JYCompany.sv":96)
+Compiling module 'multiplier'("C:\development\nestang-retrocade\src\mappers\JYCompany.sv":3)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1601)
+Compiling module 'Mapper91'("C:\development\nestang-retrocade\src\mappers\misc.sv":2051)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1636)
+Compiling module 'Mapper225'("C:\development\nestang-retrocade\src\mappers\misc.sv":1520)
+Extracting RAM for identifier 'ram'("C:\development\nestang-retrocade\src\mappers\misc.sv":1583)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1668)
+Compiling module 'NSF'("C:\development\nestang-retrocade\src\mappers\misc.sv":1608)
+WARN  (EX3670) : Actual bit length 64 differs from formal bit length 32 for port 'flags'("C:\development\nestang-retrocade\src\cart.sv":1738)
+Compiling module 'SS5b_mixed'("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":137)
+Compiling module 'SS5b_audio'("C:\development\nestang-retrocade\src\mappers\Sunsoft.sv":173)
+Compiling module 'namco163_mixed'("C:\development\nestang-retrocade\src\mappers\Namco.sv":283)
+Compiling module 'namco163_sound'("C:\development\nestang-retrocade\src\mappers\Namco.sv":320)
+Extracting RAM for identifier 'cnt_L'("C:\development\nestang-retrocade\src\mappers\Namco.sv":337)
+Extracting RAM for identifier 'cnt_M'("C:\development\nestang-retrocade\src\mappers\Namco.sv":338)
+Extracting RAM for identifier 'cnt_H'("C:\development\nestang-retrocade\src\mappers\Namco.sv":339)
+Extracting RAM for identifier 'sample_pos'("C:\development\nestang-retrocade\src\mappers\Namco.sv":341)
+Compiling module 'dpram(widthad_a=7)'("C:\development\nestang-retrocade\src\dpram.v":2)
+Extracting RAM for identifier 'mem'("C:\development\nestang-retrocade\src\dpram.v":22)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'byteena_a'("C:\development\nestang-retrocade\src\mappers\Namco.sv":414)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'wren_b'("C:\development\nestang-retrocade\src\mappers\Namco.sv":420)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'byteena_b'("C:\development\nestang-retrocade\src\mappers\Namco.sv":421)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 8 for port 'data_b'("C:\development\nestang-retrocade\src\mappers\Namco.sv":422)
+Compiling module 'mmc5_mixed'("C:\development\nestang-retrocade\src\mappers\MMC5.sv":419)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'MMC5'("C:\development\nestang-retrocade\src\mappers\MMC5.sv":453)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'DmaAck'("C:\development\nestang-retrocade\src\mappers\MMC5.sv":466)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 8 for port 'DmaData'("C:\development\nestang-retrocade\src\mappers\MMC5.sv":468)
+WARN  (EX2565) : Input 'cold_reset' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\mappers\MMC5.sv":472)
+WARN  (EX2565) : Input 'allow_us' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\mappers\MMC5.sv":472)
+WARN  (EX2565) : Input 'PAL' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\mappers\MMC5.sv":472)
+WARN  (EX1998) : Net 'fds_audio[15]' does not have a driver("C:\development\nestang-retrocade\src\cart.sv":1757)
+WARN  (EX1998) : Net 'fds_data[7]' does not have a driver("C:\development\nestang-retrocade\src\cart.sv":1763)
+WARN  (EX1998) : Net 'vrc7_audio[15]' does not have a driver("C:\development\nestang-retrocade\src\cart.sv":1758)
+WARN  (EX1998) : Net 'vrc6_audio[15]' does not have a driver("C:\development\nestang-retrocade\src\cart.sv":1759)
+WARN  (EX1998) : Net 'genie_ovr' does not have a driver("C:\development\nestang-retrocade\src\nes.v":500)
+WARN  (EX1998) : Net 'genie_data[7]' does not have a driver("C:\development\nestang-retrocade\src\nes.v":501)
+WARN  (EX3670) : Actual bit length 2 differs from formal bit length 3 for port 'nes_div'("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":117)
+Compiling module 'GameLoader'("C:\development\nestang-retrocade\src\game_loader.v":6)
+Compiling module 'sdram_nes'("C:\development\nestang-retrocade\src\retrocade\sdram_nes.v":27)
+Compiling module 'companion_nes'("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":11)
+Compiling module 'mcu_spi'("C:\development\nestang-retrocade\src\mistle\mcu_spi.v":7)
+Compiling module 'hid'("C:\development\nestang-retrocade\src\mistle\hid.v":7)
+Compiling module 'sysctrl(CORE_ID=8'b00000111)'("C:\development\nestang-retrocade\src\mistle\sysctrl.v":7)
+Compiling module 'osd_u8g2'("C:\development\nestang-retrocade\src\mistle\osd_u8g2.v":8)
+Extracting RAM for identifier 'buffer'("C:\development\nestang-retrocade\src\mistle\osd_u8g2.v":36)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 8("C:\development\nestang-retrocade\src\mistle\osd_u8g2.v":74)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\mistle\osd_u8g2.v":75)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 7("C:\development\nestang-retrocade\src\mistle\osd_u8g2.v":76)
+Compiling module 'nes_rom_feeder'("C:\development\nestang-retrocade\src\retrocade\nes_rom_feeder.v":6)
+Extracting RAM for identifier 'sbuf'("C:\development\nestang-retrocade\src\retrocade\nes_rom_feeder.v":37)
+Compiling module 'sd_card(CLK_DIV=3'd0)'("C:\development\nestang-retrocade\src\mistle\sd_card.v":13)
+Compiling module 'sector_dpram'("C:\development\nestang-retrocade\src\retrocade\sector_dpram.v":10)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":238)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":246)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":254)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":262)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":279)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":284)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":289)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":294)
+WARN  (EX2488) : Severity system task 'error' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":299)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":322)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":350)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":368)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":386)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":423)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":435)
+WARN  (EX3858) : System task 'display' is ignored for synthesis("C:\development\nestang-retrocade\src\mistle\sd_card.v":463)
+Compiling module 'sd_rw(CLK_DIV=3'b000)'("C:\development\nestang-retrocade\src\mistle\sd_rw.v":9)
+Extracting RAM for identifier 'data_crc'("C:\development\nestang-retrocade\src\mistle\sd_rw.v":105)
+Extracting RAM for identifier 'read_crc'("C:\development\nestang-retrocade\src\mistle\sd_rw.v":106)
+Compiling module 'sdcmd_ctrl'("C:\development\nestang-retrocade\src\mistle\sdcmd_ctrl.v":9)
+WARN  (EX3791) : Expression size 11 truncated to fit in target size 10("C:\development\nestang-retrocade\src\mistle\sdcmd_ctrl.v":111)
+WARN  (EX2565) : Input 'inbyte[7]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+WARN  (EX2565) : Input 'inbyte[6]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+WARN  (EX2565) : Input 'inbyte[5]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+WARN  (EX2565) : Input 'inbyte[4]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+WARN  (EX2565) : Input 'inbyte[3]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+WARN  (EX2565) : Input 'inbyte[2]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+WARN  (EX2565) : Input 'inbyte[1]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+WARN  (EX2565) : Input 'inbyte[0]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\companion_nes.v":297)
+Compiling module 'Autofire'("C:\development\nestang-retrocade\src\autofire.v":4)
+WARN  (EX3791) : Expression size 22 truncated to fit in target size 21("C:\development\nestang-retrocade\src\autofire.v":23)
+WARN  (EX3073) : Port 'screen_width' remains unconnected for this instance("C:\development\nestang-retrocade\src\nes2hdmi.sv":241)
+Compiling module 'nes2hdmi'("C:\development\nestang-retrocade\src\nes2hdmi.sv":6)
+Extracting RAM for identifier 'mem'("C:\development\nestang-retrocade\src\nes2hdmi.sv":72)
+WARN  (EX3988) : Cannot open file 'background.txt'("C:\development\nestang-retrocade\src\nes2hdmi.sv":93)
+WARN  (EX3791) : Expression size 17 truncated to fit in target size 16("C:\development\nestang-retrocade\src\nes2hdmi.sv":152)
+WARN  (EX3791) : Expression size 12 truncated to fit in target size 11("C:\development\nestang-retrocade\src\nes2hdmi.sv":165)
+WARN  (EX3791) : Expression size 12 truncated to fit in target size 11("C:\development\nestang-retrocade\src\nes2hdmi.sv":166)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 11("C:\development\nestang-retrocade\src\nes2hdmi.sv":180)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\nes2hdmi.sv":181)
+WARN  (EX3791) : Expression size 32 truncated to fit in target size 11("C:\development\nestang-retrocade\src\nes2hdmi.sv":189)
+WARN  (EX3791) : Expression size 9 truncated to fit in target size 8("C:\development\nestang-retrocade\src\nes2hdmi.sv":190)
+Compiling module 'hdmi(VIDEO_ID_CODE=4,VIDEO_REFRESH_RATE=60.0,AUDIO_RATE=48000)'("C:\development\nestang-retrocade\src\hdmi2\hdmi.sv":4)
+Compiling module 'packet_picker(VIDEO_RATE=74250000.0,IT_CONTENT=1'b1,AUDIO_BIT_WIDTH=16,AUDIO_RATE=48000,VENDOR_NAME=64'b0101010101101110011010110110111001101111011101110110111000000000,PRODUCT_DESCRIPTION=128'b01000110010100000100011101000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,SOURCE_DEVICE_INFORMATION=8'b00000000)'("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":4)
+Extracting RAM for identifier 'audio_sample_word_buffer'("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":84)
+Compiling module 'audio_clock_regeneration_packet(VIDEO_RATE=74250000.0,AUDIO_RATE=48000)'("C:\development\nestang-retrocade\src\hdmi2\audio_clock_regeneration_packet.sv":5)
+Compiling module 'audio_sample_packet(SAMPLING_FREQUENCY=4'b0010,WORD_LENGTH=4'b0010)'("C:\development\nestang-retrocade\src\hdmi2\audio_sample_packet.sv":8)
+WARN  (EX3780) : Using initial value of 'CHANNEL_LEFT' since it is never assigned("C:\development\nestang-retrocade\src\hdmi2\audio_sample_packet.sv":63)
+WARN  (EX3780) : Using initial value of 'CHANNEL_RIGHT' since it is never assigned("C:\development\nestang-retrocade\src\hdmi2\audio_sample_packet.sv":64)
+Compiling module 'auxiliary_video_information_info_frame(IT_CONTENT=1'b1)'("C:\development\nestang-retrocade\src\hdmi2\auxiliary_video_information_info_frame.sv":5)
+Compiling module 'source_product_description_info_frame(VENDOR_NAME=64'b0101010101101110011010110110111001101111011101110110111000000000,PRODUCT_DESCRIPTION=128'b01000110010100000100011101000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,SOURCE_DEVICE_INFORMATION=8'b00000000)'("C:\development\nestang-retrocade\src\hdmi2\source_product_description_info_frame.sv":5)
+Compiling module 'audio_info_frame'("C:\development\nestang-retrocade\src\hdmi2\audio_info_frame.sv":5)
+WARN  (EX1998) : Net 'headers[255][23]' does not have a driver("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":29)
+WARN  (EX1998) : Net 'subs[255][3][55]' does not have a driver("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":30)
+Compiling module 'packet_assembler'("C:\development\nestang-retrocade\src\hdmi2\packet_assembler.sv":4)
+Compiling module 'tmds_channel'("C:\development\nestang-retrocade\src\hdmi2\tmds_channel.sv":4)
+Compiling module 'tmds_channel(CN=1)'("C:\development\nestang-retrocade\src\hdmi2\tmds_channel.sv":4)
+Compiling module 'tmds_channel(CN=2)'("C:\development\nestang-retrocade\src\hdmi2\tmds_channel.sv":4)
+Compiling module 'serializer(VIDEO_RATE=74250000.0)'("C:\development\nestang-retrocade\src\hdmi2\serializer.sv":3)
+WARN  (EX3670) : Actual bit length 32 differs from formal bit length 1 for port 'reset'("C:\development\nestang-retrocade\src\nes2hdmi.sv":234)
+WARN  (EX2565) : Input 'fds_busy' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'fds_eject' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'diskside[1]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'diskside[0]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[7]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[6]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[5]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[4]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[3]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[2]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[1]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'bram_din[0]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[128]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[127]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[126]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[125]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[124]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[123]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[122]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[121]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[120]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[119]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[118]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[117]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[116]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[115]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[114]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[113]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[112]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[111]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[110]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[109]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[108]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[107]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[106]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[105]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[104]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[103]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[102]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[101]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[100]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[99]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[98]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[97]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[96]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[95]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[94]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[93]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[92]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[91]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[90]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[89]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[88]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[87]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[86]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[85]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[84]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[83]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[82]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[81]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[80]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[79]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[78]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[77]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[76]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[75]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[74]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[73]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[72]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[71]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[70]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[69]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[68]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[67]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[66]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[65]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[64]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[63]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[62]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[61]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[60]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[59]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[58]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[57]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[56]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[55]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[54]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[53]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[52]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[51]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[50]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[49]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[48]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[47]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[46]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[45]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[44]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[43]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[42]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[41]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[40]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[39]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[38]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[37]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[36]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[35]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[34]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[33]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[32]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[31]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[30]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[29]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[28]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[27]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[26]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[25]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[24]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[23]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[22]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[21]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[20]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[19]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[18]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[17]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[16]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[15]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[14]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[13]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[12]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[11]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[10]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[9]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[8]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[7]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[6]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[5]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[4]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[3]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[2]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[1]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_code[0]' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+WARN  (EX2565) : Input 'gg_reset' on this instance is undriven. Assigning to 0, simulation mismatch possible. Please assign the input or remove the declaration("C:\development\nestang-retrocade\src\retrocade\nestang_retrocade_top.sv":144)
+NOTE  (EX0101) : Current top module is "nestang_retrocade_top"
+WARN  (EX0211) : The output port "gg_avail" of module "NES" has no driver, assigning undriven bits to Z, simulation mismatch possible("C:\development\nestang-retrocade\src\nes.v":118)
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+[30%] Inferring Phase 0 completed
+[40%] Inferring Phase 1 completed
+[50%] Inferring Phase 2 completed
+[55%] Inferring Phase 3 completed
+Running technical mapping ...
+[60%] Tech-Mapping Phase 0 completed
+[65%] Tech-Mapping Phase 1 completed
+[75%] Tech-Mapping Phase 2 completed
+[80%] Tech-Mapping Phase 3 completed
+[90%] Tech-Mapping Phase 4 completed
+WARN  (NL0002) : The module "Mapper218" instantiated to "map218" is swept in optimizing("C:\development\nestang-retrocade\src\cart.sv":1080)
+WARN  (NL0002) : The module "MMC0" instantiated to "mmc0" is swept in optimizing("C:\development\nestang-retrocade\src\cart.sv":90)
+WARN  (NL0002) : The module "SachenNROM" instantiated to "sachenn" is swept in optimizing("C:\development\nestang-retrocade\src\cart.sv":1587)
+WARN  (NL0002) : The module "mmc5_mixed" instantiated to "snd_mmc5" is swept in optimizing("C:\development\nestang-retrocade\src\cart.sv":1806)
+WARN  (NL0002) : The module "APU" instantiated to "mmc5apu" is swept in optimizing("C:\development\nestang-retrocade\src\mappers\MMC5.sv":472)
+WARN  (NL0002) : The module "DmcChan" instantiated to "Dmc" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":993)
+WARN  (NL0002) : The module "NoiseChan" instantiated to "Noi" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":973)
+WARN  (NL0002) : The module "EnvelopeUnit" instantiated to "EnvNoi" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":431)
+WARN  (NL0002) : The module "LenCounterUnit" instantiated to "LenNoi" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":421)
+WARN  (NL0002) : The module "SquareChan" instantiated to "Squ1" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":913)
+WARN  (NL0002) : The module "EnvelopeUnit" instantiated to "EnvSq" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":194)
+WARN  (NL0002) : The module "LenCounterUnit" instantiated to "LenSq" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":184)
+WARN  (NL0002) : The module "SquareChan" instantiated to "Squ2" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":935)
+WARN  (NL0002) : The module "EnvelopeUnit" instantiated to "EnvSq" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":194)
+WARN  (NL0002) : The module "LenCounterUnit" instantiated to "LenSq" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":184)
+WARN  (NL0002) : The module "TriangleChan" instantiated to "Tri" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":954)
+WARN  (NL0002) : The module "LenCounterUnit" instantiated to "LenTri" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":315)
+WARN  (NL0002) : The module "FrameCtr" instantiated to "frame_counter" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":1021)
+WARN  (NL0002) : The module "APUMixer" instantiated to "mixer" is swept in optimizing("C:\development\nestang-retrocade\src\apu.v":1002)
+WARN  (NL0002) : The module "PixelMuxer" instantiated to "pixel_muxer" is swept in optimizing("C:\development\nestang-retrocade\src\ppu.v":819)
+WARN  (NL0002) : The module "audio_info_frame" instantiated to "audio_info_frame" is swept in optimizing("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":147)
+WARN  (NL0002) : The module "audio_sample_packet" instantiated to "audio_sample_packet" is swept in optimizing("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":135)
+WARN  (NL0002) : The module "auxiliary_video_information_info_frame" instantiated to "auxiliary_video_information_info_frame" is swept in optimizing("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":141)
+WARN  (NL0002) : The module "source_product_description_info_frame" instantiated to "source_product_description_info_frame" is swept in optimizing("C:\development\nestang-retrocade\src\hdmi2\packet_picker.sv":144)
+[95%] Generate netlist file "C:\development\nestang-retrocade\impl\gwsynthesis\nestang_retrocade.vg" completed
+[100%] Generate report file "C:\development\nestang-retrocade\impl\gwsynthesis\nestang_retrocade_syn.rpt.html" completed
+GowinSynthesis finish
+Reading netlist file: "C:\development\nestang-retrocade\impl\gwsynthesis\nestang_retrocade.vg"
+Parsing netlist file "C:\development\nestang-retrocade\impl\gwsynthesis\nestang_retrocade.vg" completed
+Processing netlist completed
+Reading constraint file: "C:\development\nestang-retrocade\src\retrocade\nestang.cst"
+Physical Constraint parsed completed
+Running placement......
+[10%] Placement Phase 0 completed
+[20%] Placement Phase 1 completed
+[30%] Placement Phase 2 completed
+[50%] Placement Phase 3 completed
+Running routing......
+[60%] Routing Phase 0 completed
+[70%] Routing Phase 1 completed
+[80%] Routing Phase 2 completed
+WARN  (PR1014) : Generic routing resource will be used to clock signal 'mcu_clk_d' by the specified constraint. And then it may lead to the excessive delay or skew
+[90%] Routing Phase 3 completed
+Running timing analysis......
+[95%] Timing analysis completed
+Placement and routing completed
+Bitstream generation in progress......
+Bitstream generation completed
+Running power analysis......
+[100%] Power analysis completed
+Generate file "C:\development\nestang-retrocade\impl\pnr\nestang_retrocade.power.html" completed
+Generate file "C:\development\nestang-retrocade\impl\pnr\nestang_retrocade.pin.html" completed
+Generate file "C:\development\nestang-retrocade\impl\pnr\nestang_retrocade.rpt.html" completed
+Generate file "C:\development\nestang-retrocade\impl\pnr\nestang_retrocade.rpt.txt" completed
+Generate file "C:\development\nestang-retrocade\impl\pnr\nestang_retrocade.tr.html" completed
+Sat Dec 19 15:54:44 2026
+

@@ -13,6 +13,7 @@ add_file -type verilog "src/retrocade/gowin_pll_nes.v"
 add_file -type verilog "src/retrocade/gowin_pll_hdmi.v"
 add_file -type verilog "src/retrocade/sdram_nes.v"
 add_file -type verilog "src/retrocade/companion_nes.v"
+add_file -type verilog "src/retrocade/nes_rom_feeder.v"
 add_file -type verilog "src/retrocade/sector_dpram.v"
 
 # FPGA-Companion link (from snescore src/mistle)
