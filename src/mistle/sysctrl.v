@@ -61,7 +61,7 @@ always @(posedge clk) begin
       color <= 24'h000000;  // color black -> rgb led off
 
       main_reset <= 1'b1;
-      system_buttons_order <= 1'b1;   // default YX/BA
+      system_buttons_order <= 1'b0;   // NES: fixed order (Companion's "S" value is Scanlines here)
 
       buttons_irq_enable <= 1'b1;  // allow buttons irq
       int_ack <= 8'h00;
@@ -130,7 +130,7 @@ always @(posedge clk) begin
                 if(state == 4'd1) begin
                    // Value "R": reset(1) or run(0)
                    if(id == "R") main_reset <= data_in[0];
-                   if(id == "S") system_buttons_order <= data_in[0];
+                   // "S" is Scanlines in Companion's NES menu: it must not change the button order (fixed to 0 below)
                 end
             end
 

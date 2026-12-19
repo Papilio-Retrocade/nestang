@@ -279,21 +279,21 @@ companion_nes #(.CORE_ID(8'h07)) companion (
 `endif
 );
 
-// Joypads. joy bits (SNES layout): 0 first action button (NES A), 1 second (NES B), 2 select, 3 start, 4 up, 5 down,
-// 6 left, 7 right, 8 and 9 the other two action buttons (turbo A / turbo B), 10 and 11 the extra buttons.
-// Companion keeps one button for its OSD (Menu on an Xbox pad) and never forwards it, and on an Xbox BLE pad
-// the Start position is empty. Stopgap until Companion's pad mapping is fixed: the right stick click arrives
-// on joy[9] and is used as Start (no turbo B). View = Select.
+// Joypads, as FPGA-Companion delivers an Xbox BLE pad with the button order fixed to 0 (see sysctrl.v):
+// joy[8] = A button (and Xbox button), joy[0] = B button and left stick click, joy[1] = X button,
+// joy[9] = right stick click, joy[2] = View, joy[4..7] = up/down/left/right. Menu opens the OSD and is not forwarded.
+// NES A = joy[8], NES B = joy[0] | joy[1], Start = joy[9] (stopgap until Companion's pad mapping is fixed), Select = joy[2].
+// No turbo buttons for now.
 wire auto_a, auto_b, auto_a2, auto_b2;
-Autofire af_a  (.clk(clk), .resetn(sys_resetn), .btn(joy1[8]), .out(auto_a));
+Autofire af_a  (.clk(clk), .resetn(sys_resetn), .btn(1'b0), .out(auto_a));
 Autofire af_b  (.clk(clk), .resetn(sys_resetn), .btn(1'b0), .out(auto_b));
-Autofire af_a2 (.clk(clk), .resetn(sys_resetn), .btn(joy2[8]), .out(auto_a2));
+Autofire af_a2 (.clk(clk), .resetn(sys_resetn), .btn(1'b0), .out(auto_a2));
 Autofire af_b2 (.clk(clk), .resetn(sys_resetn), .btn(1'b0), .out(auto_b2));
 
 always @(posedge clk) begin
     if (joypad_strobe) begin
-        joypad_bits  <= {joy1[7:4], joy1[3] | joy1[9], joy1[2], joy1[1] | auto_b,  joy1[0] | auto_a};
-        joypad_bits2 <= {joy2[7:4], joy2[3] | joy2[9], joy2[2], joy2[1] | auto_b2, joy2[0] | auto_a2};
+        joypad_bits  <= {joy1[7:4], joy1[3] | joy1[9], joy1[2], joy1[0] | joy1[1] | auto_b, joy1[8] | auto_a};
+        joypad_bits2 <= {joy2[7:4], joy2[3] | joy2[9], joy2[2], joy2[0] | joy2[1] | auto_b2, joy2[8] | auto_a2};
     end
     if (!joypad_clock[0] && last_joypad_clock[0])
         joypad_bits <= {1'b1, joypad_bits[7:1]};
