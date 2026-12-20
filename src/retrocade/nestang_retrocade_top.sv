@@ -183,27 +183,37 @@ GameLoader loader(
 always @(posedge clk)
     if (loader_done) mapper_flags <= loader_flags;
 
-// Every byte the parser writes becomes one toggle request to the SDRAM. The companion
-// offers the next byte only when ld_req == ld_ack again, so nothing is lost.
+// Every byte the parser writes becomes one toggle request to the SDRAM. Address and data are registered
+// first and the request toggles one clk later, so the SDRAM never sees the request before its data. The
+// companion offers the next byte only when nothing is pending and ld_req == ld_ack again, so nothing is lost.
 reg ld_req = 0;
+reg ld_pend = 0;
 wire ld_ack;
 reg [21:0] ld_addr;
 reg [7:0]  ld_data;
 always @(posedge clk) begin
     if (!sys_resetn) begin
         ld_req <= 1'b0;
-    end else if (loader_write) begin
-        ld_addr <= loader_addr;
-        ld_data <= loader_write_data;
-        ld_req  <= ~ld_req;
+        ld_pend <= 1'b0;
+    end else begin
+        if (loader_write) begin
+            ld_addr <= loader_addr;
+            ld_data <= loader_write_data;
+            ld_pend <= 1'b1;
+        end
+        if (ld_pend) begin
+            ld_pend <= 1'b0;
+            ld_req  <= ~ld_req;
+        end
     end
 end
-assign loader_do_ready = (ld_req == ld_ack) & sdram_ready;
+assign loader_do_ready = ~ld_pend & ~loader_write & (ld_req == ld_ack) & sdram_ready;
 
-// A ROM was loaded without error since power-up
+// A ROM was loaded without error. Cleared when a new load starts, so a failed or truncated file
+// leaves the NES in reset (test pattern) instead of running on half-overwritten SDRAM.
 reg rom_present = 0;
 always @(posedge clk) begin
-    if (!sys_resetn) rom_present <= 0;
+    if (!sys_resetn || loader_reset) rom_present <= 0;
     else if (loading_r && !loading && loader_done && !loader_fail) rom_present <= 1;
 end
 

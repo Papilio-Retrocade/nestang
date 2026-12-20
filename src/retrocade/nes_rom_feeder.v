@@ -44,6 +44,8 @@ assign dout = sbuf_q;
 reg [23:0] bytes_left;      // bytes of the file not yet handed over
 reg [8:0]  sector_left;     // bytes of this sector not yet handed over (1..512)
 reg [1:0]  wait_cnt;
+reg        pend;            // a file was mounted and waits for the transfer in progress
+reg [23:0] pend_size;
 
 always @(posedge clk) begin
    dout_valid <= 1'b0;
@@ -51,6 +53,7 @@ always @(posedge clk) begin
       state <= S_IDLE;
       sd_rd <= 1'b0;
       loading <= 1'b0;
+      pend <= 1'b0;
    end else begin
       if(sd_busy)
 	sd_rd <= 1'b0;
@@ -111,8 +114,16 @@ always @(posedge clk) begin
       endcase
 
       // A cartridge was selected. An eject is reported as a mount with size 0: ignore it.
+      // A mount that arrives while a file is still being transferred is remembered and started once the
+      // transfer has finished, so the SD card is never asked for a sector of the old file after the new
+      // one has begun, and the game loader sees `loading` fall (which resets its parser) in between.
       if(image_mounted && image_size != 24'd0) begin
-	 bytes_left <= image_size;
+	 pend <= 1'b1;
+	 pend_size <= image_size;
+      end
+      if(pend && state == S_IDLE && !loading && !sd_rd && !sd_busy) begin
+	 pend <= 1'b0;
+	 bytes_left <= pend_size;
 	 sd_sector <= 32'd0;
 	 sd_rd <= 1'b1;
 	 loading <= 1'b1;

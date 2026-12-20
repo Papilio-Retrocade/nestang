@@ -24,12 +24,16 @@ initial begin #500 resetn = 1; end
 localparam PRG = 2, CHR = 1;
 localparam SIZE = 16 + PRG*16384 + CHR*8192;
 reg [7:0] rom [0:SIZE-1];
+reg [7:0] rom2 [0:SIZE-1];      // a second, different image
+reg sel = 0;                    // which image the SD card model serves
 integer i;
 initial begin
     for (i = 0; i < SIZE; i = i + 1) rom[i] = (i * 7 + (i >> 8) * 13 + 5) & 8'hff;
+    for (i = 0; i < SIZE; i = i + 1) rom2[i] = rom[i] ^ 8'h5A;
     rom[0] = 8'h4E; rom[1] = 8'h45; rom[2] = 8'h53; rom[3] = 8'h1A;
     rom[4] = PRG; rom[5] = CHR; rom[6] = 0; rom[7] = 0;
     for (i = 8; i < 16; i = i + 1) rom[i] = 0;
+    for (i = 0; i < 16; i = i + 1) rom2[i] = rom[i];
 end
 
 // ---- SD card model: sector read takes ~2 us, then bytes come out at one per 2 clk ----
@@ -51,7 +55,7 @@ always @(posedge clk) begin
             sd_outen <= 1;
             sd_outaddr <= (k - 100) / 2 - 1 + 1;
             sd_outaddr <= (k - 102) / 2;
-            sd_outdata <= (sd_sector * 512 + (k - 102) / 2 < SIZE) ? rom[sd_sector * 512 + (k - 102) / 2] : 8'hEE;
+            sd_outdata <= (sd_sector * 512 + (k - 102) / 2 < SIZE) ? (sel ? rom2[sd_sector * 512 + (k - 102) / 2] : rom[sd_sector * 512 + (k - 102) / 2]) : 8'hEE;
         end
         if (k == 100 + 1026 + 4) begin sd_busy <= 0; sd_done <= 1; end
     end
@@ -70,6 +74,7 @@ nes_rom_feeder feeder (
 
 // ---- same glue as the top ----
 reg loading_r; always @(posedge clk) loading_r <= loading;
+integer loads = 0; always @(posedge clk) if (loading & ~loading_r) loads = loads + 1;
 wire loader_reset = loading & ~loading_r;
 wire [21:0] loader_addr; wire [7:0] loader_write_data; wire loader_write;
 wire loader_done, loader_busy, loader_fail; wire [63:0] loader_flags;
@@ -81,13 +86,16 @@ GameLoader loader(
     .bios_download(), .mapper_flags(loader_flags), .busy(loader_busy), .done(loader_done),
     .error(loader_fail), .rom_loaded()
 );
-reg ld_req = 0; wire ld_ack; reg [21:0] ld_addr; reg [7:0] ld_data;
+reg ld_req = 0, ld_pend = 0; wire ld_ack; reg [21:0] ld_addr; reg [7:0] ld_data;
 always @(posedge clk) begin
-    if (!resetn) ld_req <= 0;
-    else if (loader_write) begin ld_addr <= loader_addr; ld_data <= loader_write_data; ld_req <= ~ld_req; end
+    if (!resetn) begin ld_req <= 0; ld_pend <= 0; end
+    else begin
+        if (loader_write) begin ld_addr <= loader_addr; ld_data <= loader_write_data; ld_pend <= 1; end
+        if (ld_pend) begin ld_pend <= 0; ld_req <= ~ld_req; end
+    end
 end
 wire sdram_busy;
-assign loader_do_ready = (ld_req == ld_ack) & ~sdram_busy;
+assign loader_do_ready = ~ld_pend & ~loader_write & (ld_req == ld_ack) & ~sdram_busy;
 
 // ---- SDRAM ----
 wire [15:0] dq; wire [12:0] sa; wire [1:0] sba, sdqm; wire scs, swe, sras, scas, scke;
@@ -152,13 +160,17 @@ initial begin
     repeat (50) @(posedge clk);
     @(negedge clk); image_size = SIZE; image_mounted = 1; @(negedge clk); image_mounted = 0;
     wait (loading);
-    wait (!loading);
+    // a second image is mounted while the first is still being transferred: it must wait its turn
+    repeat (3000) @(posedge clk);
+    if (!loading) $fatal(1, "first load ended too early to test a replacement mount");
+    @(negedge clk); sel = 1; image_mounted = 1; @(negedge clk); image_mounted = 0;
+    wait (loads == 2 && !loading);
     repeat (50) @(posedge clk);
     bad = 0;
     for (n = 0; n < PRG*16384; n = n + 1)
-        if (mem_byte(n) !== rom[16+n]) begin if (bad < 5) $display("PRG mismatch at %0d: %h vs %h", n, mem_byte(n), rom[16+n]); bad = bad + 1; end
+        if (mem_byte(n) !== rom2[16+n]) begin if (bad < 5) $display("PRG mismatch at %0d: %h vs %h", n, mem_byte(n), rom2[16+n]); bad = bad + 1; end
     for (n = 0; n < CHR*8192; n = n + 1)
-        if (mem_byte(22'h200000 + n) !== rom[16+PRG*16384+n]) begin if (bad < 5) $display("CHR mismatch at %0d", n); bad = bad + 1; end
+        if (mem_byte(22'h200000 + n) !== rom2[16+PRG*16384+n]) begin if (bad < 5) $display("CHR mismatch at %0d", n); bad = bad + 1; end
     $display("loaded %0d bytes in SDRAM writes=%0d, mismatches=%0d, done=%b fail=%b flags[7:0]=%0d", SIZE-16, writes, bad, loader_done, loader_fail, loader_flags[7:0]);
     // reads through port B (CPU) and port A (PPU), one at a time, like the NES does
     readbad = 0;
@@ -167,16 +179,16 @@ initial begin
         addrB = n * 97 % (PRG*16384); oeB = 1;
         repeat (4) @(posedge clk);
         got = doutB; oeB = 0;
-        if (got !== rom[16 + addrB]) begin readbad = readbad + 1; if (readbad < 4) $display("CPU read mismatch at %h: %h vs %h", addrB, got, rom[16+addrB]); end
+        if (got !== rom2[16 + addrB]) begin readbad = readbad + 1; if (readbad < 4) $display("CPU read mismatch at %h: %h vs %h", addrB, got, rom2[16+addrB]); end
         @(posedge clk); while (!clkref) @(posedge clk);
         addrA = 22'h200000 + n * 31 % (CHR*8192); oeA = 1;
         repeat (4) @(posedge clk);
         got = doutA; oeA = 0;
-        if (got !== rom[16 + PRG*16384 + (addrA - 22'h200000)]) begin readbad = readbad + 1; if (readbad < 4) $display("PPU read mismatch at %h: %h vs %h", addrA, got, rom[16 + PRG*16384 + (addrA - 22'h200000)]); end
+        if (got !== rom2[16 + PRG*16384 + (addrA - 22'h200000)]) begin readbad = readbad + 1; if (readbad < 4) $display("PPU read mismatch at %h: %h vs %h", addrA, got, rom2[16 + PRG*16384 + (addrA - 22'h200000)]); end
     end
     $display("read mismatches=%0d  protocol errors=%0d", readbad, errors);
-    if (bad == 0 && readbad == 0 && errors == 0 && loader_done && !loader_fail) $display("PASS"); else $display("FAIL");
-    $finish;
+    if (bad == 0 && readbad == 0 && errors == 0 && loader_done && !loader_fail) begin $display("PASS"); $finish; end
+    else $fatal(1, "FAIL");
 end
-initial begin #20_000_000 $display("TIMEOUT loading=%b state=%0d", loading, dbg_state); $finish; end
+initial begin #60_000_000 $fatal(1, "TIMEOUT loading=%b state=%0d", loading, dbg_state); end
 endmodule
