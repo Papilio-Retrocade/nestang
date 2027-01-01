@@ -72,8 +72,16 @@ NES page: one paragraph "A DDR3 test version is available: it needs no SDRAM chi
 games, same saves folder. Please report differences." plus the numbers above on the DDR3 roadmap page (which cores need no DDR3 build:
 see Papilio-Retrocade/retrocade-ddr3 `docs/core-memory-audit.md`).
 
-## Bench result (Dec 31 2026): DDR3 start fails, NES not running yet
+## Bench result (Jan 1 2027)
 
-Loaded to SRAM only on the shared bench board. The released SNES DDR3 beta starts and shows Hello World on the same board, so the DDR3 itself works. The NES build does not: init_done stays 0. Sticky flags from the debug overlay: PHY ready and write leveling complete, the training runs through all read latencies and gate positions, but no position reads all eight words back right (training quality 0), so every retry fails. The boot, PHY and PLL source is identical to the SNES ddr3only module, the DDR3 pin report is identical, and the SDC has the same exceptions.
+Loaded to SRAM only on the shared bench board (release config, no overlay). Fixed in commit a0d6849: the scheduler's run-mode READ tags went through the same mux and shift register as the boot training's, and with that the training found no read position on the board (init_done never 1). Found by bisecting from a minimal top (no NES, no Companion): the SNES module trained there, this one did not, and tying the run-mode tag to 0 made it train. The run mode now has its own tag shift register.
 
-Tried without effect: place/route options 0/1, 0/2 and 1/1; ignoring the NES reset in the DDR3 reset; SNES-style `-use_ready_as_gpio 0 -use_done_as_gpio 0 -multi_boot 1`; parking the carrier SDRAM pins; moving the HDMI PLL to PLL_R[0]. Still open: the NES top puts sys_clk on a global buffer (sys_clk_d) before the PLLs, the SNES top does not; the PLL, DLL and clock routing differ in detail. Nothing else tested. No game has run.
+Release build (Gowin 1.9.11.03, place 1 / route 1): Logic 11,395 of 20,736 (55%), CLS 78%, BSRAM 32 of 46, 2 of 4 rPLL. Setup met on every clock (TNS 0): pclk 114 MHz (86.4), ck 380 MHz (345.6), mclk 33.5 (21.6), hclk 76.6 (74.25). Hold: pclk -21.6 ns, 2 endpoints (DQS HOLD; same as the SNES DDR3 build).
+
+Debug overlay build: init_done 1 on the first attempt (attempts 0), PPU and CPU late counters 0, longest waits 20 pclk (limit 26 PPU, 42 CPU).
+
+Games (release, picture only; sound not judged):
+- Super Mario Bros. (mapper 0): title and demo, 10 min 50 s without a glitch.
+- Baseball Stars (mapper 1, battery, 128K CHR): title and CHR banking right.
+- Alien 3 (mapper 4, MMC3; debug build): intro and demo level right, late counters 0.
+Not tested: battery save across a reset, a real power-off start, sound by ear, gamepad play, more mappers, a second board.
