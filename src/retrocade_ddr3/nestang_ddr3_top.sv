@@ -34,7 +34,19 @@ module nestang_ddr3_top (
     input  mcu_ss,
     output mcu_intn,
 
-    // DDR3 of the module (the carrier SDRAM is not used)
+    // Carrier SDRAM: parked
+    output O_sdram_clk,
+    output O_sdram_cke,
+    output O_sdram_cs_n,
+    output O_sdram_cas_n,
+    output O_sdram_ras_n,
+    output O_sdram_wen_n,
+    inout  [SDRAM_DATA_WIDTH-1:0] IO_sdram_dq,
+    output [SDRAM_ROW_WIDTH-1:0]  O_sdram_addr,
+    output [1:0]                  O_sdram_ba,
+    output [SDRAM_DATA_WIDTH/8-1:0] O_sdram_dqm,
+
+    // DDR3 of the module
     inout  [15:0] DDR3_DQ,
     inout  [1:0]  DDR3_DQS,
     output [13:0] DDR3_A,
@@ -219,8 +231,16 @@ always @(posedge clk) begin
 end
 
 ///////////////////////////
-// SDRAM
+// DDR3 (the carrier SDRAM is parked: clock stopped, CKE low, not selected, data lines released)
 ///////////////////////////
+
+assign IO_sdram_dq = {SDRAM_DATA_WIDTH{1'bz}};
+assign O_sdram_addr = {SDRAM_ROW_WIDTH{1'b0}};
+assign O_sdram_ba = 2'b00;
+assign O_sdram_dqm = {(SDRAM_DATA_WIDTH/8){1'b1}};
+assign O_sdram_cke = 1'b0;
+assign O_sdram_clk = 1'b0;
+assign {O_sdram_cs_n, O_sdram_ras_n, O_sdram_cas_n, O_sdram_wen_n} = 4'b1111;
 
 sdram_nes_ddr3 sdram (
     .DDR3_DQ(DDR3_DQ), .DDR3_DQS(DDR3_DQS), .DDR3_A(DDR3_A), .DDR3_BA(DDR3_BA),

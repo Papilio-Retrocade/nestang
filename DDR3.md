@@ -71,3 +71,9 @@ and `load_game` needs a `nesddr3` core name.
 NES page: one paragraph "A DDR3 test version is available: it needs no SDRAM chip on the carrier. Pick it on the Cores page. Same
 games, same saves folder. Please report differences." plus the numbers above on the DDR3 roadmap page (which cores need no DDR3 build:
 see Papilio-Retrocade/retrocade-ddr3 `docs/core-memory-audit.md`).
+
+## Bench result (Dec 31 2026): DDR3 start fails, NES not running yet
+
+Loaded to SRAM only on the shared bench board. The released SNES DDR3 beta starts and shows Hello World on the same board, so the DDR3 itself works. The NES build does not: init_done stays 0. Sticky flags from the debug overlay: PHY ready and write leveling complete, the training runs through all read latencies and gate positions, but no position reads all eight words back right (training quality 0), so every retry fails. The boot, PHY and PLL source is identical to the SNES ddr3only module, the DDR3 pin report is identical, and the SDC has the same exceptions.
+
+Tried without effect: place/route options 0/1, 0/2 and 1/1; ignoring the NES reset in the DDR3 reset; SNES-style `-use_ready_as_gpio 0 -use_done_as_gpio 0 -multi_boot 1`; parking the carrier SDRAM pins; moving the HDMI PLL to PLL_R[0]. Still open: the NES top puts sys_clk on a global buffer (sys_clk_d) before the PLLs, the SNES top does not; the PLL, DLL and clock routing differ in detail. Nothing else tested. No game has run.

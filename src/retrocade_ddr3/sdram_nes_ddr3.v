@@ -449,6 +449,17 @@ end
 assign dbg_done = init_done;
 // 8 rows of 16 bits. 0: init done, write early, stop phase, attempts, errors in the self test; 1: bits that were wrong;
 // 2: training result; 3: write leveling; 4: PPU late, longest PPU wait; 5: CPU late, longest CPU wait; 6, 7: PPU and CPU requests.
+reg [7:0] stk = 8'd0;
+always @(posedge pclk) begin
+    if (phy_ready) stk[0] <= 1'b1;
+    if (bto) stk[1] <= 1'b1;
+    if (bs == B_TW) stk[2] <= 1'b1;
+    if (bs == B_TS) stk[3] <= 1'b1;
+    if (bs == B_TE) stk[4] <= 1'b1;
+    if (bs == B_TF) stk[5] <= 1'b1;
+    if (bs == B_WR) stk[6] <= 1'b1;
+    if (bs == B_RD || bs == B_DR) stk[7] <= 1'b1;
+end
 always @(posedge pclk) dbg_rows <= {
     init_done, wr_early, stop_ph, attempts[3:0], berr[7:0],
     bbad,
@@ -456,7 +467,7 @@ always @(posedge pclk) dbg_rows <= {
     wstep,
     late_a, 2'd0, max_a,
     late_b, 2'd0, max_b,
-    nreq_a, nreq_b };
+    bs, phy_ready, bto, ctl_resetn, ddr_resetn, 8'd0, 8'd0, stk };
 
 // busy, in the mclk domain
 reg [1:0] rdy_s = 2'd0;
