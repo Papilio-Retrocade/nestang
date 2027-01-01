@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NES configuration -->
+<config name="NES-DDR3" version="0.2.0-ddr3-beta.1">
+  <actions>
+    <action name="init">
+      <!-- keep machine in reset until the Companion is ready -->
+      <set id="R" value="1"/>
+    </action>
+
+    <action name="ready">
+      <set id="R" value="0"/>  <!-- release reset -->
+    </action>
+
+    <action name="reset">
+      <set id="R" value="1"/>
+      <delay ms="10"/>
+      <set id="R" value="0"/>
+    </action>
+
+    <action name="reset_hide">
+      <link action="reset"/>
+      <hide/>
+    </action>
+
+    <action name="hide">
+      <hide/>
+    </action>
+  </actions>
+
+  <menu label="NES (DDR3 test)">
+    <fileselector label="Cartridge" ext="nes" index="0" action="hide"/>
+    <button label="Reset" action="reset_hide"/>
+  </menu>
+</config>

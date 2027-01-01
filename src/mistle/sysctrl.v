@@ -51,9 +51,18 @@ assign int_out_n = (int_in != 8'h00 || sys_int)?1'b0:1'b1;
 reg main_reset = 1'b1;
 assign system_reset = main_reset;
 
-// No XML menu: the core reports a built-in Companion core id, so command 8 returns zeros
 reg [9:0] menu_rom_addr;
+`ifdef NES_XML
+// The DDR3 test build has its own menu (core id 0): gzip nes.xml, xxd -c1 -p nes.xml.gz > nes_xml.hex
+reg [7:0] menu_rom_data;
+reg [7:0] nes_xml[1024];
+initial $readmemh("nes_xml.hex", nes_xml);
+always @(posedge clk)
+     menu_rom_data <= nes_xml[menu_rom_addr];
+`else
+// No XML menu: the core reports a built-in Companion core id, so command 8 returns zeros
 wire [7:0] menu_rom_data = 8'h00;
+`endif
 
 always @(posedge clk) begin
    if(reset) begin
