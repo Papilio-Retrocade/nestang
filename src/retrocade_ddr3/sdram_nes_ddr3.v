@@ -128,6 +128,18 @@ always @(posedge pclk) begin
 end
 wire       rv = tv[4'd6 + rl];
 wire [3:0] rg = tg[4'd6 + rl];
+// The same for the run mode, in its own shift register: the boot training must not see the scheduler's tags
+reg [9:0] tvr = 10'd0;
+reg [3:0] tgr[0:9];
+wire [3:0] rtag;                        // assigned below (rta0, rcl)
+wire       rtag_v;
+always @(posedge pclk) begin
+    tvr <= {tvr[8:0], rtag_v};
+    tgr[0] <= rtag;
+    for (i = 1; i < 10; i = i + 1) tgr[i] <= tgr[i-1];
+end
+wire       rvr = tvr[4'd6 + rl];
+wire [3:0] rgr = tgr[4'd6 + rl];
 
 // ---------------------------------------------------------------- boot: calibrate, train, self test, retry
 localparam [3:0] B_RST = 4'd0, B_CAL = 4'd1, B_TW = 4'd2, B_TL = 4'd3, B_TS = 4'd4, B_TC = 4'd5, B_TE = 4'd6, B_TF = 4'd7,
@@ -366,6 +378,8 @@ reg [3:0] owed = 4'd0;
 reg [9:0] rtim = 10'd0;
 reg [3:0] rfc = 4'd0;                   // a refresh is running
 
+assign rtag_v = rop == RD;
+assign rtag = {rta0, 1'b0, rcl};
 wire [21:0] pa = q_pend[0] ? q_a0 : q_pend[1] ? q_a1 : q_a2;
 wire [7:0]  pd = q_pend[0] ? q_d0 : q_pend[1] ? q_d1 : q_d2;
 wire [1:0]  pcl = q_pend[0] ? CA : q_pend[1] ? CB : CL;
@@ -379,7 +393,7 @@ always @* begin
     if (!init_done) begin
         op = bop; ba = bba; a = ba13; din = bdin; be = bbe; tag_v = btv; tag = {1'b0, ba13[2:0]};
     end else begin
-        op = rop; ba = rba; a = ra; din = rdin; be = rbe; tag_v = rop == RD; tag = {rta0, 1'b0, rcl};
+        op = rop; ba = rba; a = ra; din = rdin; be = rbe; tag_v = 1'b0; tag = 4'd0;
     end
 end
 
@@ -421,9 +435,9 @@ always @(posedge pclk) begin
         end
     end
     // read data
-    if (init_done && rv) begin
-        if (rg[1:0] == CA) doutA <= rg[3] ? d1 : d0;
-        if (rg[1:0] == CB) doutB <= rg[3] ? d1 : d0;
+    if (init_done && rvr) begin
+        if (rgr[1:0] == CA) doutA <= rgr[3] ? d1 : d0;
+        if (rgr[1:0] == CB) doutB <= rgr[3] ? d1 : d0;
     end
     if (mph == 2'd1) ld_req_ack <= ld_done;
 end
@@ -442,8 +456,8 @@ always @(posedge pclk) begin
     else begin
         if (q_pend[0] && !qp_q[0] && !(&nreq_a)) nreq_a <= nreq_a + 16'd1;
         if (q_pend[1] && !qp_q[1] && !(&nreq_b)) nreq_b <= nreq_b + 16'd1;
-        if (rv && rg[1:0] == CA) begin if (age_a > max_a) max_a <= age_a; if (age_a > 6'd26 && !(&late_a)) late_a <= late_a + 8'd1; end
-        if (rv && rg[1:0] == CB) begin if (age_b > max_b) max_b <= age_b; if (age_b > 6'd42 && !(&late_b)) late_b <= late_b + 8'd1; end
+        if (rvr && rgr[1:0] == CA) begin if (age_a > max_a) max_a <= age_a; if (age_a > 6'd26 && !(&late_a)) late_a <= late_a + 8'd1; end
+        if (rvr && rgr[1:0] == CB) begin if (age_b > max_b) max_b <= age_b; if (age_b > 6'd42 && !(&late_b)) late_b <= late_b + 8'd1; end
     end
 end
 assign dbg_done = init_done;
